@@ -5,9 +5,11 @@ import { getStore } from '@netlify/blobs';
 import type { Context } from '@netlify/functions';
 import type { AiCall } from '../../../shared/types.ts';
 
-const PER_VISITOR_PER_DAY = 160;
-const SITE_PER_DAY = 2500;
+const PER_VISITOR_PER_DAY = 120;
+const SITE_PER_DAY = 400; // about 12 fresh runs a day; the cached sample is free
 const MAX_BODY = 600_000;
+/** Bump when prompts or models change, so the sample cache never serves old answers. */
+const CACHE_VERSION = 'v4';
 
 async function sha256(s: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -36,7 +38,7 @@ export function aiEndpoint<B extends { sample?: boolean }>(name: string, handler
       return Response.json({ error: 'The request was not valid JSON.' }, { status: 400 });
     }
     const day = new Date().toISOString().slice(0, 10);
-    const cacheKey = body.sample ? `${name}/${await sha256(text)}` : null;
+    const cacheKey = body.sample ? `${CACHE_VERSION}/${name}/${await sha256(text)}` : null;
     if (cacheKey) {
       const hit = (await getStore('sample-cache').get(cacheKey, { type: 'json' })) as { result: Record<string, unknown>; calls: AiCall[] } | null;
       if (hit) return Response.json({ ...hit.result, calls: hit.calls.map((c) => ({ ...c, cached: true })) });

@@ -22,7 +22,7 @@ const FLAG = 0.7;
 
 const BLANK_ORG: OrgSettings = { name: '', address: '', ein: '', signer: '', signerTitle: 'Treasurer', impactPerDollar: 0, impactUnit: 'meals', yearFacts: '', giveUrl: '', year: 2026 };
 
-export function Run({ sample }: { sample: boolean }) {
+export function Run({ sample, live = false }: { sample: boolean; live?: boolean }) {
   const [view, setView] = useState<View>(sample ? 'progress' : 'setup');
   const [org, setOrg] = useState<OrgSettings>(sample ? SAMPLE_ORG : BLANK_ORG);
   const [files, setFiles] = useState<RawFile[]>([]);
@@ -48,7 +48,8 @@ export function Run({ sample }: { sample: boolean }) {
   const [, tick] = useState(0);
   const started = useRef(false);
 
-  const api: Api = useMemo(() => ({ base: '', sample, onCalls: (c) => setCalls((x) => [...x, ...c]) }), [sample]);
+  // The built-in sample replays cached answers unless ?live=1 asks for fresh ones.
+  const api: Api = useMemo(() => ({ base: '', sample: sample && !live, onCalls: (c) => setCalls((x) => [...x, ...c]) }), [sample, live]);
 
   useEffect(() => {
     if (!phaseStart) return;
@@ -81,6 +82,8 @@ export function Run({ sample }: { sample: boolean }) {
       setSteps((s) => ({ ...s, match: 'done' }));
       setWorkMs((w) => w + Date.now() - t0);
       setPhaseStart(null);
+      // Leave the finished picture up for a moment so a fast (cached) run can be seen.
+      await new Promise((r) => setTimeout(r, Math.max(0, 1600 - (Date.now() - t0))));
       setView('review');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -188,6 +191,7 @@ export function Run({ sample }: { sample: boolean }) {
   const reviewCount = (matched ? reviewList(matched.records, matched.results).length : 0) +
     (sorted ? [...sorted.bySig.values()].filter((v) => (v.result.probabilities[v.result.choice] ?? 0) < SORT_REVIEW).length : 0) +
     (ledger ? ledger.donors.flatMap((d) => d.gifts).filter((g) => g.needsBenefitValue).length : 0);
+  const allCached = calls.length > 0 && calls.every((c) => c.cached);
   const elapsed = (workMs + (phaseStart ? Date.now() - phaseStart : 0)) / 1000;
   const mmss = `${Math.floor(elapsed / 60)}:${String(Math.floor(elapsed % 60)).padStart(2, '0')}`;
   const stepDot = (st: StepState, n: number) => <span className={`dot ${st === 'done' ? 'done' : st === 'run' ? 'work' : st === 'error' ? 'warn' : ''}`}>{st === 'done' ? '✓' : st === 'error' ? '!' : n}</span>;
@@ -196,37 +200,38 @@ export function Run({ sample }: { sample: boolean }) {
     ['read', 'Read the files', steps.read, 1, read.length > 0],
     ['sort', 'Sort every row', steps.sort, 2, !!sorted],
     ['match', 'Match donors', steps.match, 3, !!matched],
-    ['review', `Needs you${reviewCount ? ` (${reviewCount})` : ''}`, matched ? (steps.write === 'done' ? 'done' : 'wait') : null, 4, !!matched],
+    ['review', 'Needs you', matched ? (steps.write === 'done' ? 'done' : 'wait') : null, 4, !!matched],
     ['year', 'Your year', ledger ? 'done' : null, 5, !!ledger],
-    ['letters', `Letters${letters.size ? ` (${letters.size})` : ''}`, steps.write, 6, letters.size > 0],
+    ['letters', letters.size ? `${letters.size} letters` : 'Letters', steps.write, 6, letters.size > 0],
     ['send', 'Print & send', pages.size ? 'done' : null, 7, letters.size > 0],
   ];
 
   return (
     <>
-      <div className="ws no-print">
-        <aside className="side">
-          <Logo />
-          {view === 'setup' && <button className="stepbtn on"><span className="dot">0</span>Your files</button>}
-          {nav.map(([v, label, st, n, enabled]) => (
-            <button key={v} className={`stepbtn ${view === v ? 'on' : ''}`} disabled={!enabled} onClick={() => setView(v)}>
-              {stepDot(st ?? 'wait', n)}
-              {label}
-            </button>
-          ))}
-          <button className="stepbtn" onClick={() => setLedgerOpen(true)} disabled={!calls.length}>
-            <span className="dot" style={{ background: 'var(--blue-soft)', color: 'var(--blue)' }}>≡</span>
-            AI calls ({calls.length})
-          </button>
-          {startedAt && (
-            <div className="timer">
-              <div className="tiny faint">{finishedAt ? 'Files to letters, working time' : phaseStart ? 'Working for' : 'Working time so far'}</div>
-              <div className="t num">{mmss}</div>
-              <div className="tiny faint">{finishedAt ? `${letters.size} letters, ${txns.length} rows read` : 'Treasurers call this job "a weekend".'}</div>
-            </div>
-          )}
-        </aside>
-
+      <div className="no-print">
+        <header className="top">
+          <div className="top-in">
+            <Logo />
+            <nav className="steps" aria-label="Steps">
+              {view === 'setup' && <button className="stepbtn on"><span className="dot">0</span>Your files</button>}
+              {nav.map(([v, label, st, n, enabled]) => (
+                <button key={v} className={`stepbtn ${view === v ? 'on' : ''}`} disabled={!enabled} onClick={() => setView(v)}>
+                  {v === 'review' && reviewCount > 0 && steps.write !== 'done' ? <span className="dot need">{reviewCount}</span> : stepDot(st ?? 'wait', n)}
+                  {label}
+                </button>
+              ))}
+              <button className="stepbtn" onClick={() => setLedgerOpen(true)} disabled={!calls.length}>
+                <span className="dot" style={{ background: 'var(--blue-soft)', color: 'var(--blue)' }}>{calls.length}</span>
+                AI calls
+              </button>
+            </nav>
+            {startedAt && (
+              <div className="clock" title={allCached ? 'The sample replays saved AI answers; use Run it live for fresh ones' : 'Working time from files to letters'}>
+                <span>{allCached ? 'replayed in' : finishedAt ? 'done in' : 'working'}</span><b className="num">{mmss}</b>
+              </div>
+            )}
+          </div>
+        </header>
         <main className="main">
           {error && (
             <div className="banner gold">
@@ -272,6 +277,7 @@ export function Run({ sample }: { sample: boolean }) {
               pages={pages}
               onRewrite={rewrite}
               finished={mmss}
+              cached={allCached}
               rowsRead={txns.length}
               onSend={() => setView('send')}
             />
@@ -307,15 +313,9 @@ function Setup({ org, setOrg, onStart }: { org: OrgSettings; setOrg: (o: OrgSett
     setBusy(false);
   }
   const field = (k: keyof OrgSettings, label: string, ph: string, type = 'text') => (
-    <label className="stack" style={{ display: 'block' }}>
-      <span className="small" style={{ fontWeight: 600 }}>{label}</span>
-      <input
-        type={type}
-        value={String(org[k] ?? '')}
-        placeholder={ph}
-        onChange={(e) => setOrg({ ...org, [k]: type === 'number' ? Number(e.target.value) : e.target.value })}
-        style={{ width: '100%', padding: '9px 11px', border: '1px solid var(--line)', borderRadius: 10, background: '#fff', marginTop: 4 }}
-      />
+    <label className="field">
+      <span>{label}</span>
+      <input id={`org-${k}`} type={type} value={String(org[k] ?? '')} placeholder={ph} onChange={(e) => setOrg({ ...org, [k]: type === 'number' ? Number(e.target.value) : e.target.value })} />
     </label>
   );
   return (
@@ -361,14 +361,9 @@ function Setup({ org, setOrg, onStart }: { org: OrgSettings; setOrg: (o: OrgSett
         {field('impactPerDollar', 'Impact per dollar (optional)', '3', 'number')}
         {field('impactUnit', '…of what', 'meals')}
       </div>
-      <label style={{ display: 'block', marginTop: 12 }}>
-        <span className="small" style={{ fontWeight: 600 }}>What your charity did this year, in a sentence or two (the letters may mention it)</span>
-        <textarea
-          value={org.yearFacts}
-          onChange={(e) => setOrg({ ...org, yearFacts: e.target.value })}
-          placeholder="We served 1,240 families and opened on Saturdays from June."
-          style={{ width: '100%', padding: '9px 11px', border: '1px solid var(--line)', borderRadius: 10, background: '#fff', marginTop: 4, minHeight: 70 }}
-        />
+      <label className="field" style={{ marginTop: 12 }}>
+        <span>What your charity did this year, in a sentence or two (the letters may mention it)</span>
+        <textarea id="org-yearFacts" value={org.yearFacts} onChange={(e) => setOrg({ ...org, yearFacts: e.target.value })} placeholder="We served 1,240 families and opened on Saturdays from June." style={{ minHeight: 80 }} />
       </label>
       <div className="row" style={{ marginTop: 20 }}>
         <button className="btn primary big" disabled={!picked.length || !org.name || !org.signer} onClick={() => onStart(picked)}>
@@ -390,6 +385,7 @@ function LettersView(p: {
   pages: Map<string, { id: string; qr: string; url: string }>;
   onRewrite: (d: DonorYear) => Promise<void>;
   finished: string;
+  cached: boolean;
   rowsRead: number;
   onSend: () => void;
 }) {
@@ -411,6 +407,7 @@ function LettersView(p: {
         <div className="grow">
           <b>{p.letters.size} letters are ready</b>, from {p.rowsRead} rows in your files. {required} are legally required, {p.letters.size - required} are thank-you statements.
           {toCheck ? ` ${toCheck} to look at.` : ''}
+          {p.cached && <div className="small" style={{ color: '#cfcfcb', marginTop: 4 }}>This run replayed the sample’s saved AI answers, so it was instant. <a href="/run?sample=1&live=1" style={{ color: '#fff' }}>Run it live</a> to watch every call happen (about 40 seconds).</div>}
         </div>
         <button className="btn" onClick={p.onSend}>Print & send →</button>
       </div>
@@ -462,7 +459,7 @@ function LettersView(p: {
               </span>
             </div>
             {d.cancelled.length > 0 && <div className="why" style={{ marginBottom: 12 }}>Left out: {d.cancelled.map((c) => c.reason).join('; ')}.</div>}
-            <div className={showAi ? 'show-ai' : ''}>
+            <div className={`desk-bg ${showAi ? 'show-ai' : ''}`}>
               <LetterDoc d={d} w={w} paragraph={p.edits.get(d.unitId) ?? w.paragraph} org={p.org} editing={editing} onEdit={(t) => p.setEdit(d.unitId, t)} qr={p.pages.get(d.unitId)?.qr} pageUrl={p.pages.get(d.unitId)?.url} />
             </div>
           </div>

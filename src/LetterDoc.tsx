@@ -23,6 +23,7 @@ export function LetterDoc({ d, w, paragraph, org, qr, pageUrl, editing, onEdit }
   const today = longDate(new Date().toISOString().slice(0, 10));
   return (
     <article className="letter-doc">
+      {d.required && legal.missing.length === 0 && <div className="irs no-print" aria-label="Meets the IRS acknowledgment rules">IRS<br />READY</div>}
       <header className="lh">
         <div>
           <div className="org">{org.name}</div>
@@ -49,7 +50,7 @@ export function LetterDoc({ d, w, paragraph, org, qr, pageUrl, editing, onEdit }
           {legal.missing.map((m) => (
             <div key={m} className="missing no-print">Still needed before this letter can go out: {m}.</div>
           ))}
-          <table>
+          <div className="tw"><table>
             <thead>
               <tr>
                 <th>Date</th>
@@ -75,7 +76,7 @@ export function LetterDoc({ d, w, paragraph, org, qr, pageUrl, editing, onEdit }
                 <td className="r num">{legal.totalDeductible}</td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         </>
       )}
       {legal.statements.map((s) => (
@@ -83,7 +84,7 @@ export function LetterDoc({ d, w, paragraph, org, qr, pageUrl, editing, onEdit }
       ))}
       <div className="sig">
         With thanks,
-        <div style={{ fontStyle: 'italic', fontSize: '1.25rem', margin: '6px 0 0' }}>{org.signer}</div>
+        <div style={{ fontStyle: 'italic', fontSize: '1.3rem', margin: '6px 0 0' }}>{org.signer}</div>
         <div className="orgaddr">{org.signerTitle}, {org.name}</div>
       </div>
       {qr && pageUrl && (

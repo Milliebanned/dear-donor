@@ -32,6 +32,11 @@ function Prob({ p }: { p: number }) {
 }
 
 // -------------------------------------------------------------- Progress
+const CAT_COLOR: Record<Category, string> = {
+  gift: '#111111', gift_with_benefit: '#ff4a1c', daf_grant: '#1d46c9', employer_match: '#6b84e0', grant: '#4a4a48',
+  in_kind: '#1a7f4b', sale: '#c9c9c4', refund: '#e0a899', not_received: '#d4380f', transfer: '#dededa',
+};
+
 export function ProgressView(p: {
   steps: Record<'read' | 'sort' | 'match' | 'write', string>;
   read: ReadFile[];
@@ -41,34 +46,72 @@ export function ProgressView(p: {
   fileNames: string[];
   calls: AiCall[];
 }) {
-  const icon = (s: string) => (s === 'run' ? <span className="spinner" /> : s === 'done' ? <span className="dot done">✓</span> : s === 'error' ? <span className="dot warn">!</span> : <span className="dot">·</span>);
+  const st = (k: keyof typeof p.steps) => p.steps[k];
   const rows = p.read.reduce((s, f) => s + f.txns.length, 0);
-  const items: [string, string, string, string][] = [
-    ['read', `Reading ${p.fileNames.length} files`, 'Claude Haiku 5.5 works out each file’s layout and columns', p.read.length ? `${rows} rows, ${p.read.reduce((s, f) => s + f.contacts.length, 0)} contacts` : ''],
-    ['sort', 'Sorting every row', 'Jev decides what each kind of row is; Claude reads the memos', p.sorted ? `${p.sorted.bySig.size} kinds of row decided` : ''],
-    ['match', 'Matching donors across files', 'Jev judges every possible duplicate', p.matched ? `${p.matched.results.length} pairs judged` : ''],
-    ['write', 'Writing the letters', 'Claude writes, Jev checks each paragraph against its facts', p.writeProgress[1] ? `${p.writeProgress[0]} of ${p.writeProgress[1]}` : ''],
-  ];
+  const catCounts = new Map<Category, number>();
+  if (p.sorted) for (const v of p.sorted.bySig.values()) catCounts.set(v.result.choice, (catCounts.get(v.result.choice) ?? 0) + v.rowIds.length);
+  const totalRows = [...catCounts.values()].reduce((s, n) => s + n, 0) || 1;
+  const joined = p.matched ? p.matched.results.filter((m) => m.choice !== 'different' && !needsReview(m)) : [];
+  const recName = new Map((p.matched?.records ?? []).map((r) => [r.id, r.name]));
+  const [done, total] = p.writeProgress;
+  const icon = (s: string) => (s === 'run' ? <span className="spinner" /> : s === 'done' ? <span className="dot done">✓</span> : s === 'error' ? <span className="dot warn">!</span> : null);
   const last = p.calls.at(-1);
   return (
     <div>
-      <h2>{p.steps.write === 'run' ? 'Writing your letters' : 'Reading your year'}</h2>
-      <p className="lead">Each step is done by whoever is best at it: Claude reads and writes, Jev makes the yes-or-no calls with a probability, and plain code does every sum.</p>
-      <div className="progress-list">
-        {items.map(([k, title, who, out]) => (
-          <div key={k} className="card pl-item" style={{ opacity: p.steps[k as keyof typeof p.steps] === 'wait' ? 0.55 : 1 }}>
-            {icon(p.steps[k as keyof typeof p.steps])}
-            <div>
-              <div className="what">{title}</div>
-              <div className="small muted">{who}</div>
-            </div>
-            <div className="small num muted">{out}</div>
+      <h2>{st('write') === 'run' ? 'Writing your letters' : st('match') === 'done' ? 'Done reading' : 'Reading your year'}</h2>
+      <p className="lead">Claude reads and writes, Jev makes each yes-or-no call with a probability, and plain code does every sum.</p>
+      <div className="flow">
+        <div className={`stage ${st('read')}`}>
+          <div className="hd"><span className="k">Read</span>{icon(st('read'))}</div>
+          <div className="who claude">Claude Haiku 5.5</div>
+          <div className="vis">
+            {p.fileNames.map((n, i) => (
+              <div key={n} className="fileicon" style={{ animationDelay: `${i * 80}ms` }}><i /><span>{n.replace(/\.(csv|xlsx)$/i, '')}</span>{p.read[i] && <b className="tiny num">{p.read[i].txns.length || p.read[i].contacts.length}</b>}</div>
+            ))}
           </div>
-        ))}
+          <div className="big num">{rows || '…'}</div>
+          <div className="cap">rows found in {p.fileNames.length} files</div>
+        </div>
+        <div className={`stage ${st('sort')}`}>
+          <div className="hd"><span className="k">Sort</span>{icon(st('sort'))}</div>
+          <div className="who jev">Jev decides each kind of row</div>
+          <div className="vis">
+            <div className="catbar">
+              {[...catCounts.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => <i key={c} title={`${CAT_LABEL[c]}: ${n}`} style={{ width: `${(n / totalRows) * 100}%`, background: CAT_COLOR[c] }} />)}
+            </div>
+            <div className="legend">
+              {[...catCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([c, n]) => <span key={c} style={{ ['--c' as string]: CAT_COLOR[c] }}>{CAT_LABEL[c]} {n}</span>)}
+            </div>
+          </div>
+          <div className="big num">{p.sorted ? p.sorted.bySig.size : '…'}</div>
+          <div className="cap">kinds of row decided, names never sent</div>
+        </div>
+        <div className={`stage ${st('match')}`}>
+          <div className="hd"><span className="k">Match</span>{icon(st('match'))}</div>
+          <div className="who jev">Jev judges each possible duplicate</div>
+          <div className="vis">
+            <div className="names">
+              {joined.slice(0, 7).map((m, i) => <span key={i} className="j" style={{ animationDelay: `${i * 60}ms` }}>{recName.get(m.a)} = {recName.get(m.b)}</span>)}
+            </div>
+          </div>
+          <div className="big num">{p.matched ? p.matched.results.length : '…'}</div>
+          <div className="cap">pairs judged{joined.length ? `, ${joined.length} joined` : ''}</div>
+        </div>
+        <div className={`stage ${st('write')}`}>
+          <div className="hd"><span className="k">Write</span>{icon(st('write'))}</div>
+          <div className="who claude">Claude writes, Jev checks</div>
+          <div className="vis">
+            <div className="envs">
+              {Array.from({ length: Math.min(6, Math.ceil((done / Math.max(total, 1)) * 6)) }, (_, i) => <div key={i} className="env" style={{ top: 40 - i * 7, transform: `rotate(${(i % 2 ? 1 : -1) * (i + 1)}deg)` }} />)}
+            </div>
+          </div>
+          <div className="big num">{total ? `${done}/${total}` : '…'}</div>
+          <div className="cap">{total ? 'letters written and checked' : 'after you check the AI’s unsure calls'}</div>
+        </div>
       </div>
       {last && (
-        <p className="small faint" style={{ marginTop: 16 }}>
-          Last AI call: {last.provider} {last.model} · {last.purpose} · {last.cached ? 'from cache' : `${(last.ms / 1000).toFixed(1)}s`}
+        <p className="lastcall">
+          Last call through Netlify AI Gateway: <b>{last.provider} {last.model}</b> · {last.purpose} · {last.cached ? 'from the sample cache' : `${(last.ms / 1000).toFixed(1)}s`}
         </p>
       )}
     </div>
@@ -141,7 +184,7 @@ export function SortView({ sorted, txns, overrides, setOverride }: { sorted: Sor
       {order.filter((c) => groups.has(c)).map((c) => (
         <div key={c} className="card pad" style={{ marginBottom: 14 }}>
           <h3 style={{ marginBottom: 8 }}>{CAT_LABEL[c]} <span className="small faint" style={{ fontFamily: 'var(--sans)', fontWeight: 400 }}>{CATEGORIES[c]}</span></h3>
-          <table className="t">
+          <div className="scroll"><table className="t">
             <thead><tr><th>Example row</th><th>From</th><th>Rows</th><th>Jev</th><th>Change</th></tr></thead>
             <tbody>
               {groups.get(c)!.sort((a, b) => a.p - b.p).slice(0, 40).map((g) => (
@@ -154,14 +197,14 @@ export function SortView({ sorted, txns, overrides, setOverride }: { sorted: Sor
                   <td className="num">{g.n}</td>
                   <td><Prob p={g.p} />{overrides.has(g.sig) && <div className="tiny faint">AI said {CAT_LABEL[g.ai]}</div>}</td>
                   <td>
-                    <select value={overrides.get(g.sig) ?? g.ai} onChange={(e) => setOverride(g.sig, e.target.value as Category)} style={{ border: '1px solid var(--line)', borderRadius: 8, padding: '3px 6px', background: '#fff' }}>
+                    <select value={overrides.get(g.sig) ?? g.ai} onChange={(e) => setOverride(g.sig, e.target.value as Category)} className="sel">
                       {order.map((o) => <option key={o} value={o}>{CAT_LABEL[o]}</option>)}
                     </select>
                   </td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       ))}
     </div>
@@ -292,7 +335,7 @@ export function ReviewView(p: {
                     </td>
                     <td><Prob p={v.result.probabilities[v.result.choice] ?? 0} /></td>
                     <td>
-                      <select value={p.catOverrides.get(sig) ?? v.result.choice} onChange={(e) => p.setCat(sig, e.target.value as Category)} style={{ border: '1px solid var(--line)', borderRadius: 8, padding: '4px 6px', background: '#fff' }}>
+                      <select value={p.catOverrides.get(sig) ?? v.result.choice} onChange={(e) => p.setCat(sig, e.target.value as Category)} className="sel">
                         {(Object.keys(CATEGORIES) as Category[]).map((o) => <option key={o} value={o}>{CAT_LABEL[o]} ({pct(v.result.probabilities[o] ?? 0)})</option>)}
                       </select>
                     </td>
@@ -340,10 +383,10 @@ export function YearView({ org, ledger, onLetters }: { org: OrgSettings; ledger:
       <h2>{org.name}'s {org.year}</h2>
       <p className="lead">Counted by code from the rows you can open in each step. Your year in review, before the donors get theirs.</p>
       <div className="stats">
-        <div className="card stat"><div className="n num">{dollars(o.raisedCents, { round: true })}</div><div className="l">given by people and groups</div></div>
-        <div className="card stat"><div className="n num">{o.donors}</div><div className="l">donors, after joining duplicates</div></div>
-        <div className="card stat"><div className="n num">{o.newDonors}</div><div className="l">gave for the first time</div></div>
-        <div className="card stat"><div className="n num" style={{ color: 'var(--red)' }}>{o.lapsed.length}</div><div className="l">gave last year, not this year</div></div>
+        <div className="stat"><div className="n num">{dollars(o.raisedCents, { round: true })}</div><div className="l">given by people and groups</div></div>
+        <div className="stat"><div className="n num">{o.donors}</div><div className="l">donors, after joining duplicates</div></div>
+        <div className="stat"><div className="n num">{o.newDonors}</div><div className="l">gave for the first time</div></div>
+        <div className="stat"><div className="n num" style={{ color: 'var(--red)' }}>{o.lapsed.length}</div><div className="l">gave last year, not this year</div></div>
       </div>
       <div className="two">
         <div className="card pad">

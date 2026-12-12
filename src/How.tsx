@@ -17,12 +17,13 @@ const typesafe = new TypeSafeClient({ compression: false });`;
 
 export function How() {
   return (
-    <div className="home">
-      <nav className="nav">
+    <div>
+      <nav className="nav" style={{ maxWidth: 1240, margin: '0 auto' }}>
         <Logo />
-        <button className="btn primary" onClick={() => go('/run?sample=1')}>Try the sample →</button>
+        <button className="btn primary" onClick={() => go('/run?sample=1')}>Try the sample</button>
       </nav>
-      <h1 style={{ fontSize: '2.6rem', maxWidth: 820 }}>How Dear Donor uses Netlify AI Gateway</h1>
+      <div className="band" style={{ paddingTop: 12 }}><div className="band-in">
+      <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 3.6rem)', maxWidth: 820 }}>How Dear Donor uses Netlify AI Gateway</h1>
       <p className="lead" style={{ fontSize: '1.1rem', marginTop: 14 }}>
         Two providers through one gateway, each doing the job it is best at, and plain code doing everything that has to be exactly right.
       </p>
@@ -61,8 +62,8 @@ export function How() {
       </div>
 
       <div className="two" style={{ marginTop: 16 }}>
-        <pre className="card pad" style={{ margin: 0, overflow: 'auto', fontSize: '0.78rem', lineHeight: 1.5 }}>{CODE_SORT}</pre>
-        <pre className="card pad" style={{ margin: 0, overflow: 'auto', fontSize: '0.78rem', lineHeight: 1.5 }}>{CODE_KEYS}</pre>
+        <pre className="card pad scroll" style={{ margin: 0, overflow: 'auto', fontSize: '0.78rem', lineHeight: 1.5 }}>{CODE_SORT}</pre>
+        <pre className="card pad scroll" style={{ margin: 0, overflow: 'auto', fontSize: '0.78rem', lineHeight: 1.5 }}>{CODE_KEYS}</pre>
       </div>
 
       <h2 style={{ margin: '36px 0 12px', fontSize: '1.7rem' }}>Privacy and cost</h2>
@@ -77,6 +78,7 @@ export function How() {
           cost. Daily limits per visitor and per site protect the free credits. Every call is listed in the app under "AI calls", with model, purpose, time and tokens.
         </div>
       </div>
+      </div></div>
       <div className="foot">
         Source: <a href="https://github.com/Milliebanned/dear-donor">github.com/Milliebanned/dear-donor</a>. Dear Donor is not tax advice; the treasurer reviews every letter.
       </div>

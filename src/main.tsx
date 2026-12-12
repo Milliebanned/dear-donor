@@ -1,7 +1,12 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/public-sans';
+import '@fontsource/sofia-sans-condensed/800.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/instrument-sans/700.css';
+import '@fontsource/source-serif-4/400.css';
+import '@fontsource/source-serif-4/400-italic.css';
+import '@fontsource/source-serif-4/600.css';
 import './styles.css';
 import { Home } from './Home.tsx';
 import { Run } from './Run.tsx';
@@ -23,7 +28,10 @@ function App() {
   }, []);
   const p = path.split('?')[0];
   if (p.startsWith('/y/')) return <YearPage id={p.slice(3)} />;
-  if (p === '/run') return <Run key={path} sample={new URLSearchParams(path.split('?')[1]).get('sample') === '1'} />;
+  if (p === '/run') {
+    const q = new URLSearchParams(path.split('?')[1]);
+    return <Run key={path} sample={q.get('sample') === '1'} live={q.get('live') === '1'} />;
+  }
   if (p === '/how') return <How />;
   return <Home />;
 }
