@@ -1,0 +1,72 @@
+Date,Time,TimeZone,Name,Type,Status,Currency,Gross,Fee,Net,From Email Address,To Email Address,Transaction ID,Shipping Address,Item Title,Note,Balance Impact
+12/01/2026,12:39:17,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,49RNU00022,,Monthly gift,,Credit
+12/01/2026,09:52:43,PST,Bank Account,General Withdrawal,Completed,USD,"-3,103.00",0.00,"-3,103.00",giving@larkspurpantry.example,,4BZ3H00035,,,Transfer to Umpqua checking,Debit
+11/26/2026,15:10:29,PST,Maria Garcia,Donation Payment,Completed,USD,75.00,-1.98,73.02,mgarcia.af@example.com,giving@larkspurpantry.example,47QC600010,"88 Cedar St, Alder Falls, OR 97401",,Happy Thanksgiving,Credit
+11/26/2026,17:54:47,PST,Luis Lindqvist,Donation Payment,Completed,USD,20.00,-0.89,19.11,luis.lindqvist@example.com,giving@larkspurpantry.example,4DUB600046,,,,Credit
+11/24/2026,09:44:37,PST,Dina Delacroix,Donation Payment,Completed,USD,40.00,-1.29,38.71,dina.delacroix@example.org,giving@larkspurpantry.example,4H8IM00066,,,,Credit
+11/12/2026,13:30:20,PST,Yusuf Yilmaz,Donation Payment,Completed,USD,50.00,-1.49,48.51,yusuf.yilmaz@example.net,giving@larkspurpantry.example,4G7US00060,,,Turkey drive,Credit
+11/11/2026,12:26:19,PST,Elena Eriksen,Donation Payment,Completed,USD,500.00,-10.44,489.56,elena.eriksen@example.com,giving@larkspurpantry.example,4CZRB00041,"241 Maple St, Alder Falls, OR 97401",,Turkey drive,Credit
+11/04/2026,16:26:29,PST,Dina Delacroix,Donation Payment,Completed,USD,30.00,-1.09,28.91,dina.delacroix@example.org,giving@larkspurpantry.example,4HKQK00068,"127 Hawthorn St, Alder Falls, OR 97401",,In honor of my mom,Credit
+11/03/2026,14:30:13,PST,Bob Smith,Subscription Payment,Completed,USD,25.00,-0.99,24.01,bob.smith52@example.com,giving@larkspurpantry.example,471WA00006,"114 Wren Ln, Alder Falls, OR 97401",Monthly gift,,Credit
+11/01/2026,17:19:37,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,49LJV00021,,Monthly gift,,Credit
+10/26/2026,10:57:24,PST,Dina Delacroix,Donation Payment,Completed,USD,250.00,-5.47,244.53,dina.delacroix@example.org,giving@larkspurpantry.example,4HEML00067,,,Backpack drive,Credit
+10/13/2026,19:06:11,PST,Wes Whitfield,Donation Payment,Completed,USD,200.00,-4.47,195.53,wes.whitfield@example.org,giving@larkspurpantry.example,4FJEW00056,,,In honor of my mom,Credit
+10/13/2026,13:11:51,PST,Ivan Ibsen,Donation Payment,Completed,USD,40.00,-1.29,38.71,ivan.ibsen@example.net,giving@larkspurpantry.example,4HQUJ00069,"559 Cedar St, Alder Falls, OR 97401",,,Credit
+10/12/2026,16:32:30,PST,Pablo Petrov,Donation Payment,Completed,USD,50.00,-1.49,48.51,pablo.petrov@example.com,giving@larkspurpantry.example,4ECN300049,"572 Elm St, Alder Falls, OR 97401",,Backpack drive,Credit
+10/11/2026,08:16:12,PST,Bea Boateng,Donation Payment,Completed,USD,50.00,-1.49,48.51,bea.boateng@example.org,giving@larkspurpantry.example,4GQ6P00063,"583 Pine St, Alder Falls, OR 97401",,In honor of my mom,Credit
+10/03/2026,10:24:36,PST,Bob Smith,Subscription Payment,Completed,USD,25.00,-0.99,24.01,bob.smith52@example.com,giving@larkspurpantry.example,46VSB00005,"114 Wren Ln, Alder Falls, OR 97401",Monthly gift,,Credit
+10/01/2026,13:49:19,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,49FFW00020,,Monthly gift,,Credit
+09/21/2026,15:23:04,PST,Ximena Xu,Donation Payment,Completed,USD,25.00,-0.99,24.01,ximena.xu@example.com,giving@larkspurpantry.example,4FVMU00058,"704 Pine St, Alder Falls, OR 97401",,Year-end appeal,Credit
+09/19/2026,16:58:55,PST,Noah Nakamura,Donation Payment,Completed,USD,30.00,-1.09,28.91,noah.nakamura@example.net,giving@larkspurpantry.example,4E0F500047,,,Spring appeal,Credit
+09/09/2026,17:35:06,PST,Nate Rowe,Website Payment,Completed,USD,18.00,-0.85,17.15,nrowe@example.net,giving@larkspurpantry.example,4BANL00031,,Tote bag,,Credit
+09/08/2026,15:40:38,PST,Yusuf Yilmaz,Donation Payment,Completed,USD,500.00,-10.44,489.56,yusuf.yilmaz@example.net,giving@larkspurpantry.example,4GDYR00061,,,Year-end appeal,Credit
+09/07/2026,11:26:11,PST,Ximena Xu,Donation Payment,Completed,USD,200.00,-4.47,195.53,ximena.xu@example.com,giving@larkspurpantry.example,4FPIV00057,"704 Pine St, Alder Falls, OR 97401",,Summer lunch program,Credit
+09/03/2026,12:44:28,PST,Bob Smith,Subscription Payment,Completed,USD,25.00,-0.99,24.01,bob.smith52@example.com,giving@larkspurpantry.example,46POC00004,"114 Wren Ln, Alder Falls, OR 97401",Monthly gift,,Credit
+09/01/2026,10:17:47,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,499BX00019,,Monthly gift,,Credit
+09/01/2026,16:03:21,PST,Bank Account,General Withdrawal,Completed,USD,"-2,826.00",0.00,"-2,826.00",giving@larkspurpantry.example,,4BSZI00034,,,Transfer to Umpqua checking,Debit
+08/30/2026,18:21:25,PST,Anita Okafor,Donation Payment,Completed,USD,"1,000.00",-20.39,979.61,anita@okafor-reyes.example,giving@larkspurpantry.example,47E4800008,"19 Juniper Way, Alder Falls, OR 97401",,Back-to-school backpacks,Credit
+08/21/2026,18:59:24,PST,Tanya Tremblay,Donation Payment,Completed,USD,75.00,-1.98,73.02,tanya.tremblay@example.org,giving@larkspurpantry.example,4F76Y00054,,,,Credit
+08/03/2026,09:07:14,PST,Bob Smith,Subscription Payment,Completed,USD,25.00,-0.99,24.01,bob.smith52@example.com,giving@larkspurpantry.example,46JKD00003,"114 Wren Ln, Alder Falls, OR 97401",Monthly gift,,Credit
+08/01/2026,14:47:03,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,4937Y00018,,Monthly gift,,Credit
+07/21/2026,19:34:57,PST,June Juarez,Donation Payment,Completed,USD,40.00,-1.29,38.71,june.juarez@example.com,giving@larkspurpantry.example,4I32H00071,"511 Pine St, Alder Falls, OR 97401",,,Credit
+07/07/2026,19:08:55,PST,Lena Fischer,Donation Payment,Denied,USD,500.00,-10.44,489.56,lena.f@example.com,giving@larkspurpantry.example,4C57G00036,,,,Credit
+07/03/2026,18:47:40,PST,Bob Smith,Subscription Payment,Completed,USD,25.00,-0.99,24.01,bob.smith52@example.com,giving@larkspurpantry.example,46DGE00002,"114 Wren Ln, Alder Falls, OR 97401",Monthly gift,,Credit
+07/01/2026,14:12:17,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,48X3Z00017,,Monthly gift,,Credit
+06/25/2026,09:58:12,PST,Tanya Tremblay,Donation Payment,Completed,USD,250.00,-5.47,244.53,tanya.tremblay@example.org,giving@larkspurpantry.example,4EUZ000052,"130 Elm St, Alder Falls, OR 97401",,,Credit
+06/19/2026,19:21:17,PST,Ava Chen,Website Payment,Completed,USD,44.00,-1.37,42.63,ava.chen@example.org,giving@larkspurpantry.example,4B4JM00030,,Pantry T-shirt (S) x2,,Credit
+06/14/2026,18:22:32,PST,Samuel Ortiz,Donation Payment,Completed,USD,150.00,-3.48,146.52,sortiz@example.net,giving@larkspurpantry.example,4ASBO00028,,,,Credit
+06/03/2026,09:52:43,PST,Bob Smith,Subscription Payment,Completed,USD,25.00,-0.99,24.01,bob.smith52@example.com,giving@larkspurpantry.example,467CF00001,"114 Wren Ln, Alder Falls, OR 97401",Monthly gift,,Credit
+06/01/2026,16:38:26,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,48R0000016,,Monthly gift,,Credit
+06/01/2026,12:37:22,PST,Bank Account,General Withdrawal,Completed,USD,"-2,615.00",0.00,"-2,615.00",giving@larkspurpantry.example,,4BMVJ00033,,,Transfer to Umpqua checking,Debit
+05/20/2026,19:00:28,PST,Linda Smith,Donation Payment,Completed,USD,100.00,-2.48,97.52,linda.k.smith@example.com,giving@larkspurpantry.example,4780900007,"114 Wren Lane, Alder Falls, OR 97401",,For the summer lunch program,Credit
+05/04/2026,17:58:41,PST,Jordan Pike,Website Payment,Completed,USD,22.00,-0.93,21.07,jpike@example.com,giving@larkspurpantry.example,4AYFN00029,,Pantry T-shirt (M),,Credit
+05/01/2026,14:50:26,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,48KW100015,,Monthly gift,,Credit
+04/23/2026,09:06:32,PST,Keiko Kowalski,Donation Payment,Completed,USD,250.00,-5.47,244.53,keiko.kowalski@example.org,giving@larkspurpantry.example,4DBZ900043,,,Backpack drive,Credit
+04/14/2026,18:15:48,PST,Aisha Abara,Donation Payment,Completed,USD,200.00,-4.47,195.53,aisha.abara@example.com,giving@larkspurpantry.example,4CBBF00037,"734 Elm St, Alder Falls, OR 97401",,Year-end appeal,Credit
+04/14/2026,11:05:20,PST,Luis Lindqvist,Donation Payment,Completed,USD,500.00,-10.44,489.56,luis.lindqvist@example.com,giving@larkspurpantry.example,4DO7700045,,,Spring appeal,Credit
+04/03/2026,17:30:02,PST,Ximena Xu,Donation Payment,Completed,USD,50.00,-1.49,48.51,ximena.xu@example.com,giving@larkspurpantry.example,4G1QT00059,,,Backpack drive,Credit
+04/02/2026,17:43:02,PST,Priya Raman,Donation Payment,Completed,USD,50.00,-1.49,48.51,priya.raman@example.com,giving@larkspurpantry.example,4A3VS00024,,,,Credit
+04/01/2026,16:17:52,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,48ES200014,,Monthly gift,,Credit
+03/17/2026,14:18:40,PST,June Juarez,Donation Payment,Completed,USD,250.00,-5.47,244.53,june.juarez@example.com,giving@larkspurpantry.example,4HWYI00070,"511 Pine St, Alder Falls, OR 97401",,,Credit
+03/16/2026,11:04:39,PST,Noah Nakamura,Donation Payment,Completed,USD,50.00,-1.49,48.51,noah.nakamura@example.net,giving@larkspurpantry.example,4E6J400048,"842 Elm St, Alder Falls, OR 97401",,Spring appeal,Credit
+03/13/2026,10:32:05,PST,Elena Eriksen,Donation Payment,Completed,USD,300.00,-6.46,293.54,elena.eriksen@example.com,giving@larkspurpantry.example,4CTNC00040,"241 Maple St, Alder Falls, OR 97401",,,Credit
+03/13/2026,13:12:27,PST,Sven Sato,Donation Payment,Completed,USD,50.00,-1.49,48.51,sven.sato@example.net,giving@larkspurpantry.example,4EOV100051,"195 Oak St, Alder Falls, OR 97401",,Year-end appeal,Credit
+03/11/2026,18:34:55,PST,Tom Becker,Donation Payment,Completed,USD,500.00,-10.44,489.56,tbecker@example.org,giving@larkspurpantry.example,49XRT00023,"7 Larch Rd, Alder Falls, OR 97401",,,Credit
+03/10/2026,11:49:12,PST,Tanya Tremblay,Donation Payment,Completed,USD,250.00,-5.47,244.53,tanya.tremblay@example.org,giving@larkspurpantry.example,4F12Z00053,,,,Credit
+03/08/2026,14:51:35,PST,Maria Garcia,Donation Payment,Completed,USD,60.00,-1.68,58.32,mgarcia.af@example.com,giving@larkspurpantry.example,47K8700009,"88 Cedar St, Alder Falls, OR 97401",,,Credit
+03/07/2026,11:23:28,PST,Sven Sato,Donation Payment,Completed,USD,75.00,-1.98,73.02,sven.sato@example.net,giving@larkspurpantry.example,4EIR200050,"195 Oak St, Alder Falls, OR 97401",,,Credit
+03/01/2026,09:05:23,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,488O300013,,Monthly gift,,Credit
+03/01/2026,09:31:38,PST,Bank Account,General Withdrawal,Completed,USD,"-2,753.00",0.00,"-2,753.00",giving@larkspurpantry.example,,4BGRK00032,,,Transfer to Umpqua checking,Debit
+02/27/2026,16:05:15,PST,Yusuf Yilmaz,Donation Payment,Completed,USD,200.00,-4.47,195.53,yusuf.yilmaz@example.net,giving@larkspurpantry.example,4GK2Q00062,,,,Credit
+02/26/2026,16:21:12,PST,Elena Eriksen,Donation Payment,Completed,USD,50.00,-1.49,48.51,elena.eriksen@example.com,giving@larkspurpantry.example,4D5VA00042,"241 Maple St, Alder Falls, OR 97401",,In honor of my mom,Credit
+02/11/2026,09:43:09,PST,Aisha Abara,Donation Payment,Completed,USD,100.00,-2.48,97.52,aisha.abara@example.com,giving@larkspurpantry.example,4CHFE00038,,,In honor of my mom,Credit
+02/05/2026,13:11:53,PST,Luis Lindqvist,Donation Payment,Completed,USD,100.00,-2.48,97.52,luis.lindqvist@example.com,giving@larkspurpantry.example,4DI3800044,"275 Maple St, Alder Falls, OR 97401",,Turkey drive,Credit
+02/04/2026,18:52:25,PST,Chris Dunn,Payment Refund,Completed,USD,-50.00,0.00,-50.00,giving@larkspurpantry.example,cdunn@example.com,4AM7P00027,,,Duplicate donation refunded,Debit
+02/04/2026,12:52:53,PST,Aisha Abara,Donation Payment,Completed,USD,150.00,-3.48,146.52,aisha.abara@example.com,giving@larkspurpantry.example,4CNJD00039,"734 Elm St, Alder Falls, OR 97401",,In honor of my mom,Credit
+02/03/2026,11:36:28,PST,Chris Dunn,Donation Payment,Completed,USD,50.00,-1.49,48.51,cdunn@example.com,giving@larkspurpantry.example,4A9ZR00025,,,,Credit
+02/03/2026,12:44:08,PST,Chris Dunn,Donation Payment,Completed,USD,50.00,-1.49,48.51,cdunn@example.com,giving@larkspurpantry.example,4AG3Q00026,,,,Credit
+02/01/2026,18:17:27,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,482K400012,,Monthly gift,,Credit
+01/26/2026,14:10:26,PST,Bea Boateng,Donation Payment,Completed,USD,20.00,-0.89,19.11,bea.boateng@example.org,giving@larkspurpantry.example,4H2EN00065,,,In honor of my mom,Credit
+01/20/2026,13:33:00,PST,Bea Boateng,Donation Payment,Completed,USD,50.00,-1.49,48.51,bea.boateng@example.org,giving@larkspurpantry.example,4GWAO00064,,,,Credit
+01/05/2026,13:40:40,PST,Wes Whitfield,Donation Payment,Completed,USD,50.00,-1.49,48.51,wes.whitfield@example.org,giving@larkspurpantry.example,4FDAX00055,"616 Elm St, Alder Falls, OR 97401",,,Credit
+01/01/2026,17:38:24,PST,Kenji Watanabe,Subscription Payment,Completed,USD,40.00,-1.29,38.71,kenji.w@example.com,giving@larkspurpantry.example,47WG500011,,Monthly gift,,Credit
