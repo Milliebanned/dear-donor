@@ -8,7 +8,7 @@ import '@fontsource/source-serif-4/400.css';
 import '@fontsource/source-serif-4/400-italic.css';
 import '@fontsource/source-serif-4/600.css';
 import './styles.css';
-import { Home } from './Home.tsx';
+import { Landing } from './Landing.tsx';
 import { Run } from './Run.tsx';
 import { YearPage } from './YearPage.tsx';
 import { How } from './How.tsx';
@@ -33,7 +33,7 @@ function App() {
     return <Run key={path} sample={q.get('sample') === '1'} live={q.get('live') === '1'} />;
   }
   if (p === '/how') return <How />;
-  return <Home />;
+  return <Landing />;
 }
 
 createRoot(document.getElementById('root')!).render(
