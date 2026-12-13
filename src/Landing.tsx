@@ -7,14 +7,19 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import './landing.css';
 
-const SAMPLE = '/run?sample=1';
+const DEMO = '/run?sample=1'; // the fictional Larkspur pantry, ready to run
+const USE = '/run'; // the treasurer's own files
 
-/** Opens the sample run inside the app without a full page load. */
-function toSample(e: MouseEvent<HTMLAnchorElement>) {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-  e.preventDefault();
-  go(SAMPLE);
+/** Opens an app route without a full page load (new-tab clicks still work). */
+function nav(to: string) {
+  return (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    go(to);
+  };
 }
+const toDemo = nav(DEMO);
+const toUse = nav(USE);
 
 const PHOTO_WIDTHS = {
   'hero-pantry': [800, 1400, 2200],
@@ -48,11 +53,12 @@ const Arrow = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-function SampleCta() {
+function DemoCta() {
   return (
     <div className="cta">
-      <a className="pill" href={SAMPLE} onClick={toSample}>Run the Larkspur sample</a>
-      <a className="arrow" href={SAMPLE} onClick={toSample} aria-label="Run the Larkspur sample"><Arrow /></a>
+      <a className="pill" href={DEMO} onClick={toDemo}>Run demo</a>
+      <a className="arrow" href={DEMO} onClick={toDemo} aria-label="Run demo"><Arrow /></a>
+      <a className="pill ghost" href={USE} onClick={toUse}>Use it with your files</a>
     </div>
   );
 }
@@ -120,14 +126,17 @@ export function Landing() {
               <a href="#sample">Sample run</a>
               <a href="#trust">Privacy</a>
             </nav>
-            <a className="navcta" href={SAMPLE} onClick={toSample}>Run the sample</a>
+            <div className="navbtns">
+              <a className="navcta ghost" href={USE} onClick={toUse}>Use it</a>
+              <a className="navcta" href={DEMO} onClick={toDemo}>Run demo</a>
+            </div>
           </div>
         </header>
         <div className="hero-copy">
           <span className="hero-label">Year-end giving statements · IRS Publication 1771</span>
           <h1>Every letter the IRS requires. <span>Each one personal.</span></h1>
           <p className="hero-sub">Drop in the QuickBooks report, PayPal export and check log you already have. Dear Donor returns every acknowledgment your donors need, plus a thank-you for everyone else.</p>
-          <SampleCta />
+          <DemoCta />
         </div>
         <div className="hcard">
           <div className="hcard-top"><span style={{ fontWeight: 600, fontSize: 15 }}>Robert &amp; Linda Smith</span><span className="badge">Required</span></div>
@@ -146,8 +155,8 @@ export function Landing() {
           <span className="tag">HOW IT WORKS</span>
           <h2 className="h2">Seven steps, three messy files, one run</h2>
           <p>AI reads the files and writes the warm parts. Plain, tested code does the counting and the law. Anything uncertain comes to you first.</p>
-          <a className="dark-pill" href={SAMPLE} onClick={toSample}>
-            See the sample run
+          <a className="dark-pill" href={DEMO} onClick={toDemo}>
+            Run demo
             <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg></span>
           </a>
         </div>
@@ -381,7 +390,7 @@ export function Landing() {
           <div className="final-in">
             <h2>Get every letter out <span>before your donors file.</span></h2>
             <p>Bring the files you already have. Leave with a stack of letters, a mail-merge file and a list of donors worth calling.</p>
-            <SampleCta />
+            <DemoCta />
           </div>
         </div>
       </section>

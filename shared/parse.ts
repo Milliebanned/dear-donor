@@ -71,7 +71,7 @@ export function applyMapping(file: RawFile, map: FileMapping): { txns: Txn[]; co
   let skipped = 0;
   let group = '';
   const c = map.columns;
-  const skip = map.skipPrefixes.map((p) => p.toLowerCase());
+  const skip = map.skipPrefixes.map((p) => p.trim().toLowerCase()).filter(Boolean); // an empty prefix would match every row
   for (let r = map.headerRow + 1; r < file.rows.length; r++) {
     const row = file.rows[r].map((x) => (x ?? '').toString());
     if (isBlank(row)) continue;
@@ -81,7 +81,7 @@ export function applyMapping(file: RawFile, map: FileMapping): { txns: Txn[]; co
       continue;
     }
     if (map.role === 'contacts') {
-      const key = cell(row, c.contactKey ?? c.fullName);
+      const key = cell(row, c.contactKey ?? c.fullName ?? 0); // a contact list's first column is its name
       if (!key) {
         skipped++;
         continue;

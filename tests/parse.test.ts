@@ -56,4 +56,8 @@ describe('applyMapping', () => {
     const { txns } = applyMapping({ name: 'qb.csv', rows }, qb);
     expect(signature({ ...txns[1], name: 'Someone Else', amountCents: 999 })).toBe(signature(txns[1]));
   });
+  it('ignores an empty skip prefix instead of skipping every row', () => {
+    const { txns } = applyMapping({ name: 'qb.csv', rows }, { ...qb, skipPrefixes: ['', 'Total for', 'TOTAL'] });
+    expect(txns).toHaveLength(2);
+  });
 });

@@ -24,6 +24,8 @@ export async function claudeJson<T>(opts: {
   user: string;
   schema: Record<string, unknown>;
   maxTokens?: number;
+  /** false turns thinking off for speed. */
+  think?: boolean;
   calls: AiCall[];
 }): Promise<T> {
   anthropic ??= new Anthropic({ maxRetries: 2, timeout: 25_000 });
@@ -31,6 +33,10 @@ export async function claudeJson<T>(opts: {
   const res = await anthropic.messages.create({
     model: CLAUDE_MODEL,
     max_tokens: Math.max(opts.maxTokens ?? 4000, 8000), // thinking tokens count against this
+    // Writing letters is many short calls that must finish inside the function time
+    // limit, so it runs without thinking (Haiku 5.5 allows this at low effort).
+    // Reading a file's layout keeps thinking on: it is one call, and accuracy matters.
+    ...(opts.think === false ? { thinking: { type: 'disabled' } } : {}),
     system: opts.system,
     output_config: { effort: 'low', format: { type: 'json_schema', schema: opts.schema } },
     messages: [{ role: 'user', content: opts.user }],

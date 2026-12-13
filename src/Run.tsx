@@ -455,7 +455,9 @@ function LettersView(p: {
               {d.names.length > 1 && <>Joined from: {d.names.map((n) => `"${n}"`).join(', ')}. </>}
               {d.required ? `Required because: ${d.reasons.join('; ')}.` : 'No single gift reached $250, so the law does not require this letter. Sending it anyway is how donors come back.'}{' '}
               <span title="Jev's probability that the paragraph states something not in the facts">
-                Fact check: {w.check.flagged < FLAG ? `passed (${Math.round((1 - w.check.flagged) * 100)}% sure every claim is in the facts)` : `please read it (${Math.round(w.check.flagged * 100)}% chance it adds something)`}.
+                {w.check.fallback
+                  ? 'The AI could not write this paragraph, so a plain one is in its place. Press Rewrite to try again, or edit it.'
+                  : <>Fact check: {w.check.flagged < FLAG ? `passed (${Math.round((1 - w.check.flagged) * 100)}% sure every claim is in the facts)` : `please read it (${Math.round(w.check.flagged * 100)}% chance it adds something)`}.</>}
               </span>
             </div>
             {d.cancelled.length > 0 && <div className="why" style={{ marginBottom: 12 }}>Left out: {d.cancelled.map((c) => c.reason).join('; ')}.</div>}

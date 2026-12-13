@@ -131,6 +131,18 @@ export interface Written {
   check: { flagged: number; rewritten: boolean; fallback: boolean };
 }
 
+/** Shown when the AI could not write a donor's paragraph; the letter is flagged for the treasurer. */
+function plainParagraph(org: string, f: LetterFacts): string {
+  const months = f.monthsGiven;
+  const when = months.length >= 4 ? 'all through the year' : months.length ? `in ${months.join(' and ')}` : 'this year';
+  return `Thank you for standing with ${org} ${when}. Every gift is listed below, and each one went straight to the work.`;
+}
+
+/**
+ * Writes every letter. A slow or failed batch never fails the whole step: it is
+ * retried one donor at a time, and a donor the AI still can't write gets a plain
+ * paragraph, flagged so the treasurer reads it (and can press Rewrite).
+ */
 export async function writeLetters(
   api: Api,
   org: { name: string; signer: string },
@@ -138,11 +150,37 @@ export async function writeLetters(
   onProgress?: (done: number, total: number) => void,
 ): Promise<Written[]> {
   let done = 0;
-  const parts = await pool(chunk(donors, 4), 8, async (part) => {
-    const r = await post<{ letters: Written[] }>(api, '/api/write', { orgName: org.name, signer: org.signer, donors: part });
+  const send = (part: { id: string; facts: LetterFacts }[]) =>
+    post<{ letters: Written[] }>(api, '/api/write', { orgName: org.name, signer: org.signer, donors: part }).then((r) => r.letters);
+  const parts = await pool(chunk(donors, 3), 6, async (part) => {
+    let letters: Written[];
+    try {
+      letters = await send(part);
+    } catch {
+      letters = await Promise.all(
+        part.map(async (d) => {
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              return (await send([d]))[0];
+            } catch {
+              /* try again, then fall back */
+            }
+          }
+          const names = (d.facts.namesAsWritten as string[]) ?? [];
+          return {
+            id: d.id,
+            addressee: names[0] ?? 'Friend',
+            salutation: 'Dear friend,',
+            paragraph: plainParagraph(org.name, d.facts),
+            isOrganization: false,
+            check: { flagged: 1, rewritten: false, fallback: true },
+          };
+        }),
+      );
+    }
     done += part.length;
     onProgress?.(done, donors.length);
-    return r.letters;
+    return letters;
   });
   return parts.flat();
 }

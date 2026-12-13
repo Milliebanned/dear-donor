@@ -101,6 +101,7 @@ export default aiEndpoint<Body>('write', async (body, calls) => {
     user: JSON.stringify(donors.map((d) => ({ id: d.id, ...d.facts }))) + extra,
     schema,
     maxTokens: 8000,
+    think: false,
     calls,
   });
   const byId = new Map(first.letters.map((l) => [l.id, l]));
