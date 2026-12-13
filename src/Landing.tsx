@@ -192,7 +192,7 @@ export function Landing() {
           <div className="photo-shade" aria-hidden="true" />
           <div className="photo-cap">
             <span className="big">Not a form letter.<br />Their year, with you.</span>
-            <span className="sm">Only 14% of first-time<br />donors give again</span>
+            <span className="sm">Fewer than 1 in 5 first-time<br />donors give again</span>
           </div>
         </div>
         <div className="letterpanel">

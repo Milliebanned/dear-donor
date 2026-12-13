@@ -415,7 +415,7 @@ export function YearView({ org, ledger, onLetters }: { org: OrgSettings; ledger:
           <h3>Who didn't come back</h3>
           <button className="btn ghost small" onClick={() => setShowLapsed((s) => !s)}>{showLapsed ? 'Hide' : `Show all ${o.lapsed.length}`}</button>
         </div>
-        <p className="small muted">Only 14% of first-time donors give again the next year. These {o.lapsed.length} gave in {org.year - 1} but not in {org.year}, checked across every file, so someone who moved from checks to PayPal isn't counted as gone.</p>
+        <p className="small muted">Fewer than 1 in 5 first-time donors give again the next year. These {o.lapsed.length} gave in {org.year - 1} but not in {org.year}, checked across every file, so someone who moved from checks to PayPal isn't counted as gone.</p>
         {showLapsed && (
           <table className="t">
             <tbody>
