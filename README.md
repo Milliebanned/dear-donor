@@ -10,14 +10,14 @@ Dear Donor takes those files as they are and gives back every letter, ready to p
 
 ## Try it in 60 seconds
 
-1. Open https://dear-donor.netlify.app and press **Try it with a sample food pantry**. The sample is four messy files from a fictional pantry: a QuickBooks "Sales by Customer Detail" report (names on their own rows, subtotals), the QuickBooks contact list, a PayPal activity export (fees, refunds, bank withdrawals, T-shirt sales, a denied payment) and a volunteer's check log in Excel (a bounced check, a gift in memory of someone, donated turkeys, cash from a jar).
+1. Open https://dear-donor.netlify.app and press **Run demo**. The sample is four messy files from a fictional pantry: a QuickBooks "Sales by Customer Detail" report (names on their own rows, subtotals), the QuickBooks contact list, a PayPal activity export (fees, refunds, bank withdrawals, T-shirt sales, a denied payment) and a volunteer's check log in Excel (a bounced check, a gift in memory of someone, donated turkeys, cash from a jar).
 2. In about ten seconds it has read, sorted and matched 143 rows into 49 donors. Click **Read the files**, **Sort every row** and **Match donors** to see each decision and how sure the AI was.
 3. **Needs you** shows the one thing the AI wasn't sure about. Press **Write 49 letters**.
 4. Open a letter: *Robert and Linda Smith* (joined from "Robert Smith" in QuickBooks, "Bob Smith" and "Linda Smith" in PayPal), or *Dr. Anita Okafor-Reyes* (a gala ticket: the letter states the dinner's value and the deductible part, as the IRS requires).
 5. **Print & send**: publish the donor pages, then print (each letter now has a QR code to the donor's year page), or download the mail-merge file and the list of lapsed donors.
 6. **AI calls** lists every call: provider, model, purpose, time, tokens.
 
-To try your own files, press **Use my own files** on the home page.
+To try your own files, press **Use it with your files** on the home page.
 
 ## How it uses Netlify AI Gateway
 
