@@ -98,7 +98,7 @@ h3 { font-size: 1.45rem; }
 .steps::-webkit-scrollbar { display: none; }
 .stepbtn { flex: none; display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 8px 12px; border-radius: 999px; color: var(--ink-2); font-weight: 600; font-size: 0.9rem; white-space: nowrap; min-height: 40px; }
 .stepbtn:hover:not(:disabled) { background: var(--card); }
-.stepbtn.on { background: var(--ink); color: #fff; }
+.stepbtn.on, .stepbtn.on:hover:not(:disabled) { background: var(--ink); color: #fff; }
 .stepbtn:disabled { opacity: 0.38; cursor: default; }
 .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; background: var(--soft); color: var(--ink-2); flex: none; }
 .stepbtn.on .dot { background: rgba(255, 255, 255, 0.2); color: #fff; }

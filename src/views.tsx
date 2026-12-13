@@ -215,13 +215,18 @@ export function SortView({ sorted, txns, overrides, setOverride }: { sorted: Sor
 export function MatchView({ matched, donors, overrides }: { matched: Matched; donors: DonorYear[]; overrides: Map<string, MatchLevel> }) {
   const joined = donors.filter((d) => d.names.length > 1).sort((a, b) => b.names.length - a.names.length);
   const recName = new Map(matched.records.map((r) => [r.id, r.name]));
-  const kept = matched.results.filter((m) => (overrides.get(pairKey(m.a, m.b)) ?? (needsReview(m) ? 'different' : m.choice)) === 'different');
+  // A pair counts as kept apart only if the two records really ended up in different donors
+  // (two names can be joined through a third, e.g. Bob -> Robert -> "Smith, Robert & Linda").
+  const unitOf = new Map(donors.flatMap((d) => d.names.map((n) => [n, d.unitId] as const)));
+  const kept = matched.results.filter(
+    (m) => (overrides.get(pairKey(m.a, m.b)) ?? (needsReview(m) ? 'different' : m.choice)) === 'different' && unitOf.get(recName.get(m.a) ?? '') !== unitOf.get(recName.get(m.b) ?? ''),
+  );
   return (
     <div>
       <h2>The same donor in different files</h2>
       <p className="lead">
-        Your files had {matched.records.length} names. Many were the same person written differently, like Bob and Robert Smith. After matching, there are {donors.length} donors,
-        and each gets one letter.
+        Your files had {matched.records.length} names. Many were the same person written differently, like Bob and Robert Smith. After matching,{' '}
+        {donors.filter((d) => d.gifts.length > 0 && !d.anonymous).length} donors gave this year, and each gets one letter.
       </p>
       <div className="two">
         <div className="card pad">
