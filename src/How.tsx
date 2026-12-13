@@ -20,7 +20,7 @@ export function How() {
     <div>
       <nav className="nav" style={{ maxWidth: 1240, margin: '0 auto' }}>
         <Logo />
-        <button className="btn primary" onClick={() => go('/run?sample=1')}>Try the sample</button>
+        <button className="btn primary" onClick={() => go('/run?sample=1')}>Run demo</button>
       </nav>
       <div className="band" style={{ paddingTop: 12 }}><div className="band-in">
       <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 3.6rem)', maxWidth: 820 }}>How Dear Donor uses Netlify AI Gateway</h1>
@@ -45,7 +45,7 @@ export function How() {
             <li><b>Sort:</b> one Choice question per kind of row (gift, ticket, fund grant, refund, bounced, transfer…). Names are never sent.</li>
             <li><b>Match:</b> one Choice per candidate pair: same person, same household, or different.</li>
             <li><b>Check:</b> one yes/no question per letter: does this paragraph state anything its facts don't?</li>
-            <li>Code acts on answers of 80% or more and sends the rest to the treasurer. That's what "Needs you" is.</li>
+            <li>Code acts on answers of 70% or more and sends the rest to the treasurer. That's what "Needs you" is.</li>
           </ul>
         </div>
       </div>

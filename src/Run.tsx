@@ -538,7 +538,7 @@ function SendView(p: {
               {busy ? 'Publishing…' : `Publish ${p.donors.length} pages and add QR codes`}
             </button>
           )}
-          {err && <p className="small" style={{ color: 'var(--red)' }}>{err}</p>}
+          {err && <p className="small" style={{ color: 'var(--alert-ink)' }}>{err}</p>}
         </div>
         <div className="card pad stack">
           <h3>2. Print every letter</h3>

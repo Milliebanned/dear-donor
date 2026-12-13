@@ -9,7 +9,7 @@ const PER_VISITOR_PER_DAY = 120;
 const SITE_PER_DAY = 400; // about 12 fresh runs a day; the cached sample is free
 const MAX_BODY = 600_000;
 /** Bump when prompts or models change, so the sample cache never serves old answers. */
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 
 async function sha256(s: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));

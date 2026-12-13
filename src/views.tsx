@@ -33,8 +33,8 @@ function Prob({ p }: { p: number }) {
 
 // -------------------------------------------------------------- Progress
 const CAT_COLOR: Record<Category, string> = {
-  gift: '#111111', gift_with_benefit: '#ff4a1c', daf_grant: '#1d46c9', employer_match: '#6b84e0', grant: '#4a4a48',
-  in_kind: '#1a7f4b', sale: '#c9c9c4', refund: '#e0a899', not_received: '#d4380f', transfer: '#dededa',
+  gift: '#1c2410', gift_with_benefit: '#c7cd3f', daf_grant: '#2c55b8', employer_match: '#7f97d6', grant: '#646a5c',
+  in_kind: '#2f6b3a', sale: '#c9ccbf', refund: '#e5b3a5', not_received: '#c0482c', transfer: '#dfe1d6',
 };
 
 export function ProgressView(p: {
@@ -386,7 +386,7 @@ export function YearView({ org, ledger, onLetters }: { org: OrgSettings; ledger:
         <div className="stat"><div className="n num">{dollars(o.raisedCents, { round: true })}</div><div className="l">given by people and groups</div></div>
         <div className="stat"><div className="n num">{o.donors}</div><div className="l">donors, after joining duplicates</div></div>
         <div className="stat"><div className="n num">{o.newDonors}</div><div className="l">gave for the first time</div></div>
-        <div className="stat"><div className="n num" style={{ color: 'var(--red)' }}>{o.lapsed.length}</div><div className="l">gave last year, not this year</div></div>
+        <div className="stat"><div className="n num" style={{ color: 'var(--alert)' }}>{o.lapsed.length}</div><div className="l">gave last year, not this year</div></div>
       </div>
       <div className="two">
         <div className="card pad">

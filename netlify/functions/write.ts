@@ -68,19 +68,19 @@ function fallback(f: Record<string, unknown>, org: string): string {
   return `We wanted to write and say thank you for standing with ${org} ${when}. Every gift is counted below, and each one went straight to the work.`;
 }
 
-async function check(batch: Written[], facts: Map<string, Record<string, unknown>>, calls: AiCall[], round: number) {
+async function check(batch: Written[], facts: Map<string, Record<string, unknown>>, org: string, calls: AiCall[], round: number) {
   const res = await jev({
     step: 'Write',
     purpose: `Check ${batch.length} paragraphs against their facts${round ? ' (after rewrite)' : ''}`,
     calls,
     request: {
-      state: 'Each question holds the facts about one donor and a paragraph written for them. The paragraph must not state anything the facts do not support.',
+      state: `Thank-you letters from ${org}, a small charity, to its donors. Each question holds the counted facts about one donor and the opening paragraph written for them. The charity's own name, thanks, feelings and general statements about its work are always allowed. What must not happen is a specific detail that is not in the facts.`,
       questions: Object.fromEntries(
         batch.map((w, i) => [
           `c${i}`,
-          noul(`FACTS\n${JSON.stringify(facts.get(w.id))}\n\nPARAGRAPH\n${w.paragraph}\n\nDoes the paragraph state a number, date, name, program, event or other fact that is not in the facts?`, {
-            true: 'It states at least one specific number, month, name, program or event that the facts do not contain, or gets one wrong.',
-            false: 'Every specific detail can be found in the facts. Warm wording, thanks and general statements are fine.',
+          noul(`FACTS\n${JSON.stringify(facts.get(w.id))}\n\nPARAGRAPH\n${w.paragraph}\n\nDoes the paragraph invent or get wrong a specific detail: an amount, count, month, year, person's name, program or event that is not in the facts?`, {
+            true: 'At least one specific amount, count, month, year, name, program or event is missing from the facts or contradicts them.',
+            false: 'Every specific detail matches the facts. Thanks, warmth, the charity name and general statements do not count as details.',
           }),
         ]),
       ),
@@ -115,7 +115,7 @@ export default aiEndpoint<Body>('write', async (body, calls) => {
         isOrganization: false,
       },
   );
-  const scores = await check(written, facts, calls, body.redo ? 1 : 0);
+  const scores = await check(written, facts, body.orgName, calls, body.redo ? 1 : 0);
   return { letters: written.map((w, i) => ({ ...w, check: { flagged: scores[i], rewritten: !!body.redo, fallback: false } })) };
 });
 

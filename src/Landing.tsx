@@ -2,9 +2,6 @@
 // design/landing/index.html. Copy is final; sample data is fictional.
 import type { MouseEvent } from 'react';
 import { go } from './main.tsx';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
 import './landing.css';
 
 const DEMO = '/run?sample=1'; // the fictional Larkspur pantry, ready to run
@@ -96,13 +93,14 @@ const TRUST = [
 ];
 
 const CALLS = [
-  ['9:41:02', 'Claude Haiku 5.5', 'Read layout of paypal_2026.csv', '1,204'],
-  ['9:41:05', 'Jev', 'Classify row types, no names sent', '2,380'],
-  ['9:41:22', 'Claude Haiku 5.5', 'Write personal paragraphs', '18,420'],
-  ['9:41:51', 'Jev', 'Check paragraphs against facts', '9,610'],
+  ['9:41:02', 'Claude Haiku 5.5', 'Read: work out how to read "PayPal - Activity 2026.csv"', '2,316'],
+  ['9:41:05', 'Jev', 'Sort: decide what 45 kinds of row are, no names sent', '4,980'],
+  ['9:41:07', 'Jev', 'Match: judge 24 possible duplicate donors', '6,412'],
+  ['9:41:22', 'Claude Haiku 5.5', 'Write: greetings and paragraphs for 3 donors', '1,890'],
+  ['9:41:24', 'Jev', 'Check 3 paragraphs against their facts', '1,236'],
 ];
 
-const GAVE_IN = [2, 5, 10]; // March, June, November
+const GAVE_IN = [3, 4, 5, 6, 7, 8, 9, 10]; // April to November
 
 export function Landing() {
   return (
@@ -141,10 +139,10 @@ export function Landing() {
         <div className="hcard">
           <div className="hcard-top"><span style={{ fontWeight: 600, fontSize: 15 }}>Robert &amp; Linda Smith</span><span className="badge">Required</span></div>
           <div className="hcard-rows">
-            <span><span>Check · PayPal · PayPal</span><span>3 gifts</span></span>
-            <span style={{ color: 'var(--ink)', fontWeight: 600 }}><span>Total for 2026</span><span>$1,050.00</span></span>
+            <span><span>QuickBooks · PayPal · Check</span><span>9 gifts</span></span>
+            <span style={{ color: 'var(--ink)', fontWeight: 600 }}><span>Total for 2026</span><span>$1,000.00</span></span>
           </div>
-          <div className="hcard-foot">Letter ready · checked against 6 facts</div>
+          <div className="hcard-foot">Letter ready · checked against its facts</div>
         </div>
         <div className="wordmark" aria-hidden="true">Dear Donor</div>
       </section>
@@ -153,7 +151,7 @@ export function Landing() {
       <section id="steps" className="sec steps">
         <div className="steps-intro">
           <span className="tag">HOW IT WORKS</span>
-          <h2 className="h2">Seven steps, three messy files, one run</h2>
+          <h2 className="h2">Seven steps, four messy files, one run</h2>
           <p>AI reads the files and writes the warm parts. Plain, tested code does the counting and the law. Anything uncertain comes to you first.</p>
           <a className="dark-pill" href={DEMO} onClick={toDemo}>
             Run demo
@@ -168,8 +166,8 @@ export function Landing() {
             </div>
             <div className="acc-body">
               <div className="acc-notes">
-                <div className="note"><b>paypal_2026.csv</b><div>"Gross" is what the donor gave. "Net" is after PayPal's fee.</div></div>
-                <div className="note"><b>quickbooks_report.csv</b><div>Each donor's name sits on its own row, above their gifts.</div></div>
+                <div className="note"><b>PayPal - Activity 2026.csv</b><div>"Gross" is what the donor gave. "Net" is after PayPal's fee.</div></div>
+                <div className="note"><b>QuickBooks - Sales by Customer Detail.csv</b><div>Each donor's name sits on its own row, above their gifts.</div></div>
               </div>
               <div className="acc-text">
                 <p>The AI looks at the first rows of each file and works out its layout. Plain code then reads every row with it, and you can see how each file was read, in plain English.</p>
@@ -203,12 +201,13 @@ export function Landing() {
           <p>The opening is built only from that donor's counted facts. The gift table, deductible amounts and IRS wording are always written by code.</p>
           <div className="receipt">
             <div className="receipt-hd"><span>Larkspur Street Food Pantry</span><span>Jan 9, 2027</span></div>
-            <p><b>Dear Robert and Linda,</b> <mark>you gave in March, June and November, your fourth year with us. Together your gifts paid for about 3,000 meals.</mark></p>
+            <p><b>Dear Robert and Linda,</b> <mark>from your spring gift in April to the monthly gifts you began in June, you were with us nearly all year, as you have been since 2025. Together your gifts paid for about 3,000 meals.</mark></p>
             <div className="gifts">
-              <span><span>Mar 14 · Check 2141</span><span>$300.00</span></span>
-              <span><span>Jun 2 · PayPal</span><span>$250.00</span></span>
-              <span><span>Nov 28 · PayPal</span><span>$500.00</span></span>
-              <span className="total"><span>Total contributions</span><span>$1,050.00</span></span>
+              <span><span>Apr 9 · Sales Receipt #1104</span><span>$250.00</span></span>
+              <span><span>May 20 · PayPal</span><span>$100.00</span></span>
+              <span><span>Jun–Nov · PayPal, 6 × $25</span><span>$150.00</span></span>
+              <span><span>Nov 3 · Check #1101</span><span>$500.00</span></span>
+              <span className="total"><span>Total contributions</span><span>$1,000.00</span></span>
             </div>
             <p className="irs">No goods or services were provided in exchange for these contributions.</p>
             <div className="by"><span>Highlighted: written by Claude</span><span>Checked by Jev</span></div>
@@ -252,19 +251,19 @@ export function Landing() {
           <div className="fcard">
             <span className="kicker">Needs you</span>
             <div className="vis">
-              <span className="q">Who wrote check 2207 for $250?</span>
-              <span className="qsrc">Check log: "J Miller 250 (Jr?)"</span>
+              <span className="q">What is this $500 check?</span>
+              <span className="qsrc">Check log: "Summer lunch program"</span>
               {/* Illustration only: static, not interactive. */}
-              <span className="opt"><span>John Miller Jr.</span><b>71%</b></span>
-              <span className="opt off"><span>John Miller</span><span>27%</span></span>
+              <span className="opt"><span>A gift</span><b>42%</b></span>
+              <span className="opt off"><span>A grant</span><span>37%</span></span>
             </div>
             <div><div className="title">Its best guess, preselected</div><p className="desc">One question in the whole sample.</p></div>
           </div>
           <div className="fcard">
             <span className="kicker">Jev checks</span>
             <div className="vis gap10">
-              <p className="flagged">Ruth Alvarez's name was on every gift you gave. <mark>She volunteered here for twenty years.</mark></p>
-              <div className="flagbar"><span>Not in this donor's facts</span><span className="mock-btn">Rewrite</span></div>
+              <p className="flagged">This was your first time giving to Larkspur Street Food Pantry. <mark>Our Saturday morning doors stayed open all year</mark> because of people like you.</p>
+              <div className="flagbar"><span>Saturdays only began in June</span><span className="mock-btn">Rewrite</span></div>
             </div>
             <div><div className="title">Nothing invented</div><p className="desc">Flagged with a one-click rewrite. Edit any paragraph.</p></div>
           </div>
@@ -334,15 +333,16 @@ export function Landing() {
             <div className="screen">
               <span className="org">Larkspur Street Food Pantry</span>
               <div className="ttl">Robert and Linda, your 2026 with us</div>
-              <div className="impact"><div className="n">3,000</div><div className="u">meals at the Saturday market</div></div>
+              <div className="impact"><div className="n">3,000</div><div className="u">meals, made possible by you</div></div>
               <div className="months" aria-hidden="true">
                 {Array.from({ length: 12 }, (_, i) => <span key={i} className={GAVE_IN.includes(i) ? 'on' : undefined} />)}
               </div>
-              <span className="cap">You gave in March, June and November</span>
+              <span className="cap">You gave from April to November</span>
               <div className="glist">
-                <span><span>March 14</span><b>$300</b></span>
-                <span><span>June 2</span><b>$250</b></span>
-                <span><span>November 28</span><b>$500</b></span>
+                <span><span>April 9</span><b>$250</b></span>
+                <span><span>May 20</span><b>$100</b></span>
+                <span><span>June to November, monthly</span><b>$150</b></span>
+                <span><span>November 3</span><b>$500</b></span>
               </div>
               {/* Illustration only: the real button lives on each donor's published page. */}
               <span className="give">Give again</span>
@@ -360,7 +360,7 @@ export function Landing() {
           ))}
         </div>
         <div className="calls">
-          <div className="calls-hd"><b>AI calls for this run</b><span>Sample log</span></div>
+          <div className="calls-hd"><b>AI calls for this run</b><span>Example from a sample run</span></div>
           <div className="calls-scroll">
             <table className="t">
               <thead>
