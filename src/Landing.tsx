@@ -61,43 +61,43 @@ function DemoCta() {
 }
 
 const STEPS = [
-  ['02', 'Sort every row', 'Gift, ticket, fund grant, employer match, goods, refund, bounced check or transfer, each with a probability. No names sent.'],
-  ['03', 'Match donors across files', 'Robert, Bob and "Smith, Robert & Linda" become one household. Two Maria Garcias stay two.'],
-  ['04', 'Needs you', 'Anything uncertain comes to you with its best guess selected. In the sample, one row.'],
-  ['05', 'Count and apply the law', 'Every total, date and threshold from tested code, plus your year in review. No AI.'],
-  ['06', 'Write the letters', "Claude writes a personal paragraph from that donor's facts. Jev checks it and flags anything invented."],
-  ['07', 'Print and send', 'Letters for window envelopes, a mail-merge file, and a lapsed-donor spreadsheet.'],
+  ['02', 'Find the donations', "It sets aside everything that isn't a donation: refunds, bounced checks, bank transfers, and things people bought, like T-shirts."],
+  ['03', 'Spot the same donor', 'Bob Smith in PayPal and Robert Smith in QuickBooks are the same person, so they get one letter. Two different people named Maria Garcia stay separate.'],
+  ['04', 'Ask you when unsure', "When it isn't sure, it asks you, with its best guess already picked. The demo has one question."],
+  ['05', 'Add it all up', "Totals and tax rules are done by regular, tested code, not AI, so the numbers are always right. You also get a summary of your year."],
+  ['06', 'Write the letters', "AI writes a short, personal thank-you for each donor, using only their real gifts. A second AI checks it and flags anything made up."],
+  ['07', 'Print or email', "Print letters for window envelopes, or download a file for email. You also get a list of last year's donors who didn't give this year."],
 ];
 
 const RULES = [
-  ['A single gift of $250 or more', "Gets the required letter. Separate gifts aren't added, so $40 a month isn't one."],
-  ['Tickets and auction items over $75', 'State what was received, its value, and the deductible amount.'],
-  ['Donated goods', 'Described, never valued.'],
-  ['Donor-advised fund grants', "Acknowledged to the fund. The recommender is thanked, without a receipt they can't use."],
-  ['Employer matches', 'Acknowledged to the employer.'],
-  ['Refunds and bounced checks', 'A refund cancels its gift. A bounced check never reaches a letter.'],
+  ['One gift of $250 or more', "The donor needs a letter to claim it on their taxes. Small gifts don't add up to this, so $40 a month doesn't need one. They still get a thank-you."],
+  ['Gala tickets and auction items over $75', 'The letter says what they got, what it was worth, and how much counts as a donation.'],
+  ['Donated goods', 'Listed in the letter, without a dollar value. The donor works that out.'],
+  ['Grants from a donor-advised fund', 'The fund gets the tax letter. The person who suggested the grant gets a thank-you.'],
+  ['Employer matching gifts', 'The tax letter goes to the employer, not the employee.'],
+  ['Refunds and bounced checks', 'Left out of the letters.'],
 ];
 
 const SMALL_STATS = [
-  ['2', 'gala-ticket disclosures'],
-  ['8', 'lapsed donors found'],
+  ['2', 'gala tickets explained'],
+  ['8', "past donors who didn't give again"],
   ['1', 'question for you'],
-  ['~3¢', 'of AI per run'],
+  ['~3¢', 'of AI cost per run'],
 ];
 
 const TRUST = [
-  ['Privacy', 'Files are read in your browser. Each step sends the AI only what that decision needs. Nothing is stored except pages you choose to publish.'],
-  ['Transparency', 'Every AI call is listed in the app, with provider, model, purpose, time and tokens.'],
-  ['Cost', 'A full sample run costs about 3 cents of AI. Repeat demo runs come from a cache, and daily limits protect the free credits.'],
-  ['You sign off', 'Not tax advice. You review every letter and can edit any paragraph before it prints.'],
+  ['Private', 'Your files are opened on your own computer. The AI only sees what it needs for each step. Nothing is saved unless you choose to publish donor pages.'],
+  ['Open', 'You can see every request the app made to the AI, and what each one was for.'],
+  ['Cheap', 'A full run costs about 3 cents of AI. Trying the demo again costs nothing.'],
+  ['You have the final say', "Not tax advice. You read every letter and can change any of it before it's printed."],
 ];
 
 const CALLS = [
-  ['9:41:02', 'Claude Haiku 5.5', 'Read: work out how to read "PayPal - Activity 2026.csv"', '2,316'],
-  ['9:41:05', 'Jev', 'Sort: decide what 45 kinds of row are, no names sent', '4,980'],
-  ['9:41:07', 'Jev', 'Match: judge 24 possible duplicate donors', '6,412'],
-  ['9:41:22', 'Claude Haiku 5.5', 'Write: greetings and paragraphs for 3 donors', '1,890'],
-  ['9:41:24', 'Jev', 'Check 3 paragraphs against their facts', '1,236'],
+  ['9:41:02', 'Claude Haiku 5.5', 'Understand the PayPal file', '2,316'],
+  ['9:41:05', 'Jev', 'Sort 45 kinds of rows (no names sent)', '4,980'],
+  ['9:41:07', 'Jev', 'Look for the same donor in different files', '6,412'],
+  ['9:41:22', 'Claude Haiku 5.5', 'Write 3 letters', '1,890'],
+  ['9:41:24', 'Jev', 'Fact-check 3 letters', '1,236'],
 ];
 
 const GAVE_IN = [3, 4, 5, 6, 7, 8, 9, 10]; // April to November
@@ -131,9 +131,9 @@ export function Landing() {
           </div>
         </header>
         <div className="hero-copy">
-          <span className="hero-label">Year-end giving statements · IRS Publication 1771</span>
-          <h1>Every letter the IRS requires. <span>Each one personal.</span></h1>
-          <p className="hero-sub">Drop in the QuickBooks report, PayPal export and check log you already have. Dear Donor returns every acknowledgment your donors need, plus a thank-you for everyone else.</p>
+          <span className="hero-label">For small charities · Year-end donor letters</span>
+          <h1>Year-end tax letters for every donor. <span>Written for you.</span></h1>
+          <p className="hero-sub">Upload the donation records you already have, like a QuickBooks report, a PayPal export or a spreadsheet of checks. Dear Donor works out who gave what and writes every donor a personal thank-you letter they can use for their taxes.</p>
           <DemoCta />
         </div>
         <div className="hcard">
@@ -142,7 +142,7 @@ export function Landing() {
             <span><span>QuickBooks · PayPal · Check</span><span>9 gifts</span></span>
             <span style={{ color: 'var(--ink)', fontWeight: 600 }}><span>Total for 2026</span><span>$1,000.00</span></span>
           </div>
-          <div className="hcard-foot">Letter ready · checked against its facts</div>
+          <div className="hcard-foot">Letter ready · fact-checked</div>
         </div>
         <div className="wordmark" aria-hidden="true">Dear Donor</div>
       </section>
@@ -151,8 +151,8 @@ export function Landing() {
       <section id="steps" className="sec steps">
         <div className="steps-intro">
           <span className="tag">HOW IT WORKS</span>
-          <h2 className="h2">Seven steps, four messy files, one run</h2>
-          <p>AI reads the files and writes the warm parts. Plain, tested code does the counting and the law. Anything uncertain comes to you first.</p>
+          <h2 className="h2">From your files to finished letters in about a minute</h2>
+          <p>You upload your files. AI reads them and writes the friendly parts. Regular, tested code does the math and the tax rules. If something is unclear, it asks you.</p>
           <a className="dark-pill" href={DEMO} onClick={toDemo}>
             Run demo
             <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg></span>
@@ -161,16 +161,16 @@ export function Landing() {
         <div className="acc">
           <div className="acc-open">
             <div className="acc-open-hd">
-              <h3><span className="stepnum">01</span>Read the files</h3>
-              <span className="acc-meta">Claude Haiku 5.5 · Netlify AI Gateway</span>
+              <h3><span className="stepnum">01</span>Read your files</h3>
+              <span className="acc-meta">Works with QuickBooks, PayPal, Stripe, Venmo and spreadsheets</span>
             </div>
             <div className="acc-body">
               <div className="acc-notes">
-                <div className="note"><b>PayPal - Activity 2026.csv</b><div>"Gross" is what the donor gave. "Net" is after PayPal's fee.</div></div>
-                <div className="note"><b>QuickBooks - Sales by Customer Detail.csv</b><div>Each donor's name sits on its own row, above their gifts.</div></div>
+                <div className="note"><b>PayPal - Activity 2026.csv</b><div>It uses what the donor gave, not what was left after PayPal's fee.</div></div>
+                <div className="note"><b>QuickBooks - Sales by Customer Detail.csv</b><div>It knows each donor's name sits on its own line, above their gifts.</div></div>
               </div>
               <div className="acc-text">
-                <p>The AI looks at the first rows of each file and works out its layout. Plain code then reads every row with it, and you can see how each file was read, in plain English.</p>
+                <p>Every app exports donations differently. The AI looks at the top of each file to understand how it's laid out, then every row is read the same way. You can see how each file was read.</p>
                 <div className="chips"><span>QuickBooks</span><span>PayPal</span><span>Excel check log</span></div>
               </div>
             </div>
@@ -197,8 +197,8 @@ export function Landing() {
         </div>
         <div className="letterpanel">
           <span className="tag">THE LETTER</span>
-          <h2>Warm words from the AI. The legal half from code.</h2>
-          <p>The opening is built only from that donor's counted facts. The gift table, deductible amounts and IRS wording are always written by code.</p>
+          <h2>A real thank-you, plus what their taxes need.</h2>
+          <p>The first paragraph is about that donor's year. Below it, the list of gifts and the wording the IRS asks for are filled in exactly, every time.</p>
           <div className="receipt">
             <div className="receipt-hd"><span>Larkspur Street Food Pantry</span><span>Jan 9, 2027</span></div>
             <p><b>Dear Robert and Linda,</b> <mark>from your spring gift in April to the monthly gifts you began in June, you were with us nearly all year, as you have been since 2025. Together your gifts paid for about 3,000 meals.</mark></p>
@@ -210,7 +210,7 @@ export function Landing() {
               <span className="total"><span>Total contributions</span><span>$1,000.00</span></span>
             </div>
             <p className="irs">No goods or services were provided in exchange for these contributions.</p>
-            <div className="by"><span>Highlighted: written by Claude</span><span>Checked by Jev</span></div>
+            <div className="by"><span>Highlighted: written by AI</span><span>Fact-checked by a second AI</span></div>
             <div className="zigzag" aria-hidden="true" />
           </div>
         </div>
@@ -230,7 +230,7 @@ export function Landing() {
         </div>
         <p className="big-statement">
           Big charities have donor software. Small ones have a volunteer, three files that don't agree, and a lost weekend every January.{' '}
-          <span>Dear Donor gives that weekend back, and every letter goes out before your donors file.</span>
+          <span>Dear Donor gives that weekend back, and every letter goes out before your donors do their taxes.</span>
         </p>
       </section>
 
@@ -257,15 +257,15 @@ export function Landing() {
               <span className="opt"><span>A gift</span><b>42%</b></span>
               <span className="opt off"><span>A grant</span><span>37%</span></span>
             </div>
-            <div><div className="title">Its best guess, preselected</div><p className="desc">One question in the whole sample.</p></div>
+            <div><div className="title">It asks when it isn't sure</div><p className="desc">Its best guess is already picked. The whole demo has one question.</p></div>
           </div>
           <div className="fcard">
-            <span className="kicker">Jev checks</span>
+            <span className="kicker">Fact check</span>
             <div className="vis gap10">
               <p className="flagged">This was your first time giving to Larkspur Street Food Pantry. <mark>Our Saturday morning doors stayed open all year</mark> because of people like you.</p>
               <div className="flagbar"><span>Saturdays only began in June</span><span className="mock-btn">Rewrite</span></div>
             </div>
-            <div><div className="title">Nothing invented</div><p className="desc">Flagged with a one-click rewrite. Edit any paragraph.</p></div>
+            <div><div className="title">Nothing made up</div><p className="desc">If the AI writes something that isn't true, it's flagged. One click rewrites it, or you can edit it.</p></div>
           </div>
           <div className="fcard">
             <span className="kicker">Send</span>
@@ -274,7 +274,7 @@ export function Landing() {
               <span className="sendrow"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14v10H2zM2 4l7 5 7-5" fill="none" stroke="#1c2410" strokeWidth="1.5" /></svg>Mail-merge file for Word</span>
               <span className="sendrow"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h14v14H2zM2 7h14M2 11h14M7 2v14" fill="none" stroke="#1c2410" strokeWidth="1.5" /></svg>Lapsed-donor spreadsheet</span>
             </div>
-            <div><div className="title">Window-envelope ready</div><p className="desc">Or save every letter as one PDF.</p></div>
+            <div><div className="title">Window-envelope ready</div><p className="desc">Or save them all as one PDF.</p></div>
           </div>
         </div>
       </section>
@@ -283,9 +283,9 @@ export function Landing() {
       <section id="law" className="law-wrap">
         <div className="law">
           <div className="law-intro">
-            <span className="tag">IRS PUBLICATION 1771</span>
-            <h2 className="h2">The rules, kept by tested code</h2>
-            <p>The AI can't change a total, a date or a threshold. Not tax advice: the treasurer reviews every letter.</p>
+            <span className="tag">THE TAX RULES</span>
+            <h2 className="h2">The tax rules, handled for you</h2>
+            <p>These come from the IRS guide for charities (Publication 1771). The AI never changes a total or a date. This isn't tax advice: you read every letter before it goes out.</p>
           </div>
           <div className="rules">
             {RULES.map(([rule, what]) => (
@@ -298,15 +298,15 @@ export function Landing() {
       {/* SAMPLE RESULTS */}
       <section id="sample" className="sec">
         <div className="sample-hd">
-          <span className="tag">THE LARKSPUR SAMPLE</span>
+          <span className="tag">TRY THE DEMO</span>
           <h2 className="h2">Four messy files in. Every letter out in about a minute.</h2>
         </div>
         <div className="bigstats">
-          <div className="bigstat"><span className="l">Rows read</span><span className="n">143</span><span className="s">across QuickBooks, PayPal and the check log</span></div>
-          <div className="bigstat"><span className="l">Donors and letters</span><span className="n">49</span><span className="s">households matched, each with a personal letter</span></div>
+          <div className="bigstat"><span className="l">Rows read</span><span className="n">143</span><span className="s">from QuickBooks, PayPal and a spreadsheet of checks</span></div>
+          <div className="bigstat"><span className="l">Donors</span><span className="n">49</span><span className="s">each with their own letter</span></div>
           <div className="bigstat hl">
             <span className="flag">THE ONES THAT MATTER</span>
-            <span className="l">Legally required</span><span className="n">25</span><span className="s">letters for single gifts of $250 or more</span>
+            <span className="l">Needed by law</span><span className="n">25</span><span className="s">letters for gifts of $250 or more</span>
           </div>
         </div>
         <div className="smallstats">
@@ -314,7 +314,7 @@ export function Landing() {
             <div key={l} className="smallstat"><span className="n">{n}</span><span className="l">{l}</span></div>
           ))}
         </div>
-        <p className="fineprint">Larkspur Street Food Pantry is fictional; these are the sample's results.</p>
+        <p className="fineprint">Larkspur Street Food Pantry is made up for the demo. These are its results.</p>
       </section>
 
       {/* DONOR YEAR PAGES */}
@@ -322,7 +322,7 @@ export function Landing() {
         <div className="year-intro">
           <span className="tag">DONOR YEAR PAGES</span>
           <h2 className="h2">A QR code on the letter. Their year, on their phone.</h2>
-          <p>Optionally publish a "Your 2026 with us" page for each donor: the big impact number, the months they gave, every gift, and a "Give again" button.</p>
+          <p>You can also give each donor a web page about their year: how many meals they paid for, the months they gave, each gift, and a button to give again.</p>
           <div className="lock">
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8.5" width="12" height="8.5" rx="2" fill="none" stroke="#1c2410" strokeWidth="1.5" /><path d="M7 8.5V6a3 3 0 016 0v2.5" fill="none" stroke="#1c2410" strokeWidth="1.5" /></svg>
             First names and gifts only. No surname, address or email.
@@ -353,14 +353,14 @@ export function Landing() {
 
       {/* TRUST */}
       <section id="trust" className="sec">
-        <h2 className="h2 center-h2">Your donors' details stay yours</h2>
+        <h2 className="h2 center-h2">Your donors' details stay private</h2>
         <div className="trust">
           {TRUST.map(([title, text]) => (
             <div key={title} className="tcard"><div className="title">{title}</div><p>{text}</p></div>
           ))}
         </div>
         <div className="calls">
-          <div className="calls-hd"><b>AI calls for this run</b><span>Example from a sample run</span></div>
+          <div className="calls-hd"><b>What the AI did in one run</b><span>Example from the demo</span></div>
           <div className="calls-scroll">
             <table className="t">
               <thead>
@@ -368,7 +368,7 @@ export function Landing() {
                   <th scope="col" style={{ width: '12%' }}>Time</th>
                   <th scope="col" style={{ width: '22%' }}>Provider</th>
                   <th scope="col" style={{ width: '18%' }}>Model</th>
-                  <th scope="col" style={{ width: '36%' }}>Purpose</th>
+                  <th scope="col" style={{ width: '36%' }}>What for</th>
                   <th scope="col" style={{ width: '12%' }}>Tokens</th>
                 </tr>
               </thead>
@@ -388,8 +388,8 @@ export function Landing() {
           <Photo name="volunteers-cans" alt="" sizes="100vw" />
           <div className="final-shade" aria-hidden="true" />
           <div className="final-in">
-            <h2>Get every letter out <span>before your donors file.</span></h2>
-            <p>Bring the files you already have. Leave with a stack of letters, a mail-merge file and a list of donors worth calling.</p>
+            <h2>Get every letter out <span>before tax time.</span></h2>
+            <p>Bring the files you already have. Leave with every letter written, a file for email, and a list of donors worth calling.</p>
             <DemoCta />
           </div>
         </div>
@@ -400,7 +400,7 @@ export function Landing() {
         <div className="foot-in">
           <div className="foot-about">
             <b>Dear Donor</b>
-            <span>Every IRS-required donor letter from a small charity's messy files, each one a personal look back at that donor's year.</span>
+            <span>Year-end tax letters for small charities, written from the files you already have. Each one is a personal thank-you.</span>
           </div>
           <nav aria-label="Footer">
             <a href="#steps">How it works</a>

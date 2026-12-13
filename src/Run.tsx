@@ -197,8 +197,8 @@ export function Run({ sample, live = false }: { sample: boolean; live?: boolean 
   const stepDot = (st: StepState, n: number) => <span className={`dot ${st === 'done' ? 'done' : st === 'run' ? 'work' : st === 'error' ? 'warn' : ''}`}>{st === 'done' ? '✓' : st === 'error' ? '!' : n}</span>;
 
   const nav: [View, string, StepState | null, number, boolean][] = [
-    ['read', 'Read the files', steps.read, 1, read.length > 0],
-    ['sort', 'Sort every row', steps.sort, 2, !!sorted],
+    ['read', 'Read files', steps.read, 1, read.length > 0],
+    ['sort', 'Find donations', steps.sort, 2, !!sorted],
     ['match', 'Match donors', steps.match, 3, !!matched],
     ['review', 'Needs you', matched ? (steps.write === 'done' ? 'done' : 'wait') : null, 4, !!matched],
     ['year', 'Your year', ledger ? 'done' : null, 5, !!ledger],
@@ -222,7 +222,7 @@ export function Run({ sample, live = false }: { sample: boolean; live?: boolean 
               ))}
               <button className="stepbtn" onClick={() => setLedgerOpen(true)} disabled={!calls.length}>
                 <span className="dot" style={{ background: 'var(--blue-soft)', color: 'var(--blue)' }}>{calls.length}</span>
-                AI calls
+                AI requests
               </button>
             </nav>
             {startedAt && (
@@ -454,10 +454,10 @@ function LettersView(p: {
             <div className="small muted" style={{ marginBottom: 12 }}>
               {d.names.length > 1 && <>Joined from: {d.names.map((n) => `"${n}"`).join(', ')}. </>}
               {d.required ? `Required because: ${d.reasons.join('; ')}.` : 'No single gift reached $250, so the law does not require this letter. Sending it anyway is how donors come back.'}{' '}
-              <span title="Jev's probability that the paragraph states something not in the facts">
+              <span>
                 {w.check.fallback
                   ? 'The AI could not write this paragraph, so a plain one is in its place. Press Rewrite to try again, or edit it.'
-                  : <>Fact check: {w.check.flagged < FLAG ? `passed (${Math.round((1 - w.check.flagged) * 100)}% sure every claim is in the facts)` : `please read it (${Math.round(w.check.flagged * 100)}% chance it adds something)`}.</>}
+                  : w.check.flagged < FLAG ? 'Fact check: passed.' : "Please read this one: it may say something that isn't in your records."}
               </span>
             </div>
             {d.cancelled.length > 0 && <div className="why" style={{ marginBottom: 12 }}>Left out: {d.cancelled.map((c) => c.reason).join('; ')}.</div>}

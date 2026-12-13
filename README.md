@@ -15,7 +15,7 @@ Dear Donor takes those files as they are and gives back every letter, ready to p
 3. **Needs you** shows the one thing the AI wasn't sure about. Press **Write 49 letters**.
 4. Open a letter: *Robert and Linda Smith* (joined from "Robert Smith" in QuickBooks, "Bob Smith" and "Linda Smith" in PayPal), or *Dr. Anita Okafor-Reyes* (a gala ticket: the letter states the dinner's value and the deductible part, as the IRS requires).
 5. **Print & send**: publish the donor pages, then print (each letter now has a QR code to the donor's year page), or download the mail-merge file and the list of lapsed donors.
-6. **AI calls** lists every call: provider, model, purpose, time, tokens.
+6. **AI requests** lists every call: provider, model, purpose, time, tokens.
 
 To try your own files, press **Use it with your files** on the home page.
 

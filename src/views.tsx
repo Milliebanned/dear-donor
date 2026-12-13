@@ -59,11 +59,11 @@ export function ProgressView(p: {
   return (
     <div>
       <h2>{st('write') === 'run' ? 'Writing your letters' : st('match') === 'done' ? 'Done reading' : 'Reading your year'}</h2>
-      <p className="lead">Claude reads and writes, Jev makes each yes-or-no call with a probability, and plain code does every sum.</p>
+      <p className="lead">AI reads your files and writes the letters. Regular, tested code does all the math and the tax rules.</p>
       <div className="flow">
         <div className={`stage ${st('read')}`}>
           <div className="hd"><span className="k">Read</span>{icon(st('read'))}</div>
-          <div className="who claude">Claude Haiku 5.5</div>
+          <div className="who claude">Understanding each file</div>
           <div className="vis">
             {p.fileNames.map((n, i) => (
               <div key={n} className="fileicon" style={{ animationDelay: `${i * 80}ms` }}><i /><span>{n.replace(/\.(csv|xlsx)$/i, '')}</span>{p.read[i] && <b className="tiny num">{p.read[i].txns.length || p.read[i].contacts.length}</b>}</div>
@@ -74,7 +74,7 @@ export function ProgressView(p: {
         </div>
         <div className={`stage ${st('sort')}`}>
           <div className="hd"><span className="k">Sort</span>{icon(st('sort'))}</div>
-          <div className="who jev">Jev decides each kind of row</div>
+          <div className="who jev">Which rows are donations?</div>
           <div className="vis">
             <div className="catbar">
               {[...catCounts.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => <i key={c} title={`${CAT_LABEL[c]}: ${n}`} style={{ width: `${(n / totalRows) * 100}%`, background: CAT_COLOR[c] }} />)}
@@ -84,34 +84,34 @@ export function ProgressView(p: {
             </div>
           </div>
           <div className="big num">{p.sorted ? p.sorted.bySig.size : '…'}</div>
-          <div className="cap">kinds of row decided, names never sent</div>
+          <div className="cap">kinds of rows sorted (no names sent)</div>
         </div>
         <div className={`stage ${st('match')}`}>
           <div className="hd"><span className="k">Match</span>{icon(st('match'))}</div>
-          <div className="who jev">Jev judges each possible duplicate</div>
+          <div className="who jev">The same donor in different files?</div>
           <div className="vis">
             <div className="names">
               {joined.slice(0, 7).map((m, i) => <span key={i} className="j" style={{ animationDelay: `${i * 60}ms` }}>{recName.get(m.a)} = {recName.get(m.b)}</span>)}
             </div>
           </div>
           <div className="big num">{p.matched ? p.matched.results.length : '…'}</div>
-          <div className="cap">pairs judged{joined.length ? `, ${joined.length} joined` : ''}</div>
+          <div className="cap">possible matches checked{joined.length ? `, ${joined.length} joined` : ''}</div>
         </div>
         <div className={`stage ${st('write')}`}>
           <div className="hd"><span className="k">Write</span>{icon(st('write'))}</div>
-          <div className="who claude">Claude writes, Jev checks</div>
+          <div className="who claude">A letter for each donor, fact-checked</div>
           <div className="vis">
             <div className="envs">
               {Array.from({ length: Math.min(6, Math.ceil((done / Math.max(total, 1)) * 6)) }, (_, i) => <div key={i} className="env" style={{ top: 40 - i * 7, transform: `rotate(${(i % 2 ? 1 : -1) * (i + 1)}deg)` }} />)}
             </div>
           </div>
           <div className="big num">{total ? `${done}/${total}` : '…'}</div>
-          <div className="cap">{total ? 'letters written and checked' : 'after you check the AI’s unsure calls'}</div>
+          <div className="cap">{total ? 'letters written' : 'after you answer any questions'}</div>
         </div>
       </div>
       {last && (
         <p className="lastcall">
-          Last call through Netlify AI Gateway: <b>{last.provider} {last.model}</b> · {last.purpose} · {last.cached ? 'from the sample cache' : `${(last.ms / 1000).toFixed(1)}s`}
+          Latest AI step: {last.purpose} <span className="faint">({last.model}, {last.cached ? 'saved answer' : `${(last.ms / 1000).toFixed(1)}s`})</span>
         </p>
       )}
     </div>
@@ -123,7 +123,7 @@ export function FilesView({ read }: { read: ReadFile[] }) {
   return (
     <div>
       <h2>How each file was read</h2>
-      <p className="lead">Claude saw only the first rows of each file and said which column is which. Code then read every row the same way.</p>
+      <p className="lead">The AI looked at the top of each file to understand it. Then every row was read the same way. Here is what it found.</p>
       <div className="files">
         {read.map((f) => {
           const header = f.file.rows[f.mapping.headerRow] ?? [];
@@ -168,10 +168,10 @@ export function SortView({ sorted, txns, overrides, setOverride }: { sorted: Sor
   const order = Object.keys(CATEGORIES) as Category[];
   return (
     <div>
-      <h2>What every row is</h2>
+      <h2>Which rows are donations</h2>
       <p className="lead">
-        Rows that look alike share one decision, so {txns.length} rows needed {sorted.bySig.size}. Jev picked a category for each and said how sure it is. Names
-        were not sent. Anything under {pct(SORT_REVIEW)} sure is in "Needs you".
+        {txns.length} rows, sorted into donations and everything else. Rows that look alike were sorted together, so the AI made {sorted.bySig.size} decisions,
+        without seeing anyone's name. The bar shows how sure it was. You can change any of them.
       </p>
       <div className="catsum">
         {order.filter((c) => groups.has(c)).map((c) => (
@@ -185,7 +185,7 @@ export function SortView({ sorted, txns, overrides, setOverride }: { sorted: Sor
         <div key={c} className="card pad" style={{ marginBottom: 14 }}>
           <h3 style={{ marginBottom: 8 }}>{CAT_LABEL[c]} <span className="small faint" style={{ fontFamily: 'var(--sans)', fontWeight: 400 }}>{CATEGORIES[c]}</span></h3>
           <div className="scroll"><table className="t">
-            <thead><tr><th>Example row</th><th>From</th><th>Rows</th><th>Jev</th><th>Change</th></tr></thead>
+            <thead><tr><th>Example</th><th>File</th><th>Rows</th><th>How sure</th><th>Change</th></tr></thead>
             <tbody>
               {groups.get(c)!.sort((a, b) => a.p - b.p).slice(0, 40).map((g) => (
                 <tr key={g.sig}>
@@ -218,10 +218,10 @@ export function MatchView({ matched, donors, overrides }: { matched: Matched; do
   const kept = matched.results.filter((m) => (overrides.get(pairKey(m.a, m.b)) ?? (needsReview(m) ? 'different' : m.choice)) === 'different');
   return (
     <div>
-      <h2>Who is who</h2>
+      <h2>The same donor in different files</h2>
       <p className="lead">
-        {matched.records.length} names across your files. Code proposed {matched.results.length} pairs worth a look (a shared name word, email or street address); Jev
-        judged each one. They became {donors.length} donors.
+        Your files had {matched.records.length} names. Many were the same person written differently, like Bob and Robert Smith. After matching, there are {donors.length} donors,
+        and each gets one letter.
       </p>
       <div className="two">
         <div className="card pad">
@@ -308,7 +308,7 @@ export function ReviewView(p: {
                 {(['same_person', 'same_household', 'different'] as MatchLevel[]).map((l) => (
                   <button key={l} className={`choice ${chosen === l ? 'on' : ''}`} onClick={() => p.setMatch(k, l)}>
                     {LEVEL_LABEL[l]}
-                    <small>Jev: {pct(m.probabilities[l] ?? 0)}</small>
+                    <small>AI: {pct(m.probabilities[l] ?? 0)} likely</small>
                   </button>
                 ))}
               </div>
@@ -381,7 +381,7 @@ export function YearView({ org, ledger, onLetters }: { org: OrgSettings; ledger:
   return (
     <div>
       <h2>{org.name}'s {org.year}</h2>
-      <p className="lead">Counted by code from the rows you can open in each step. Your year in review, before the donors get theirs.</p>
+      <p className="lead">Your charity's year at a glance. Every number is counted straight from your files.</p>
       <div className="stats">
         <div className="stat"><div className="n num">{dollars(o.raisedCents, { round: true })}</div><div className="l">given by people and groups</div></div>
         <div className="stat"><div className="n num">{o.donors}</div><div className="l">donors, after joining duplicates</div></div>
@@ -446,7 +446,7 @@ export function LedgerDrawer({ calls, onClose }: { calls: AiCall[]; onClose: () 
           <button className="btn" onClick={onClose}>Close</button>
         </div>
         <p className="small muted">
-          All through Netlify AI Gateway, with no API keys in the code. {calls.length} calls, {calls.filter((c) => c.cached).length} served from the sample cache.
+          Every request this run made to the AI, through Netlify AI Gateway. {calls.length} requests; {calls.filter((c) => c.cached).length} were saved answers from an earlier demo run.
           {' '}{tIn.toLocaleString()} tokens in, {tOut.toLocaleString()} out: about ${cost.toFixed(3)} at list prices.
         </p>
         {calls.map((c, i) => (
