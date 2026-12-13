@@ -23,7 +23,7 @@ export function LetterDoc({ d, w, paragraph, org, qr, pageUrl, editing, onEdit }
   const today = longDate(new Date().toISOString().slice(0, 10));
   return (
     <article className="letter-doc">
-      {d.required && legal.missing.length === 0 && <div className="irs no-print" aria-label="Meets the IRS acknowledgment rules">IRS<br />READY</div>}
+      {d.required && legal.missing.length === 0 && <div className="irs no-print" aria-label="Includes the wording IRS Publication 1771 requires">IRS<br />WORDING</div>}
       <header className="lh">
         <div>
           <div className="org">{org.name}</div>

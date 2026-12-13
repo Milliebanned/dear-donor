@@ -30,3 +30,4 @@ dist-ssr
 .netlify
 .e2e-out.json
 public/e2e.js
+public/test-files/

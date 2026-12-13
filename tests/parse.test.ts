@@ -28,6 +28,8 @@ describe('parseCents', () => {
     expect(parseCents('-3,103.00')).toBe(-310300);
     expect(parseCents('')).toBeNull();
     expect(parseCents('two hundred')).toBeNull();
+    expect(parseCents('+ $50.00')).toBe(5000);
+    expect(parseCents('- $20.00')).toBe(-2000);
   });
 });
 
@@ -59,5 +61,10 @@ describe('applyMapping', () => {
   it('ignores an empty skip prefix instead of skipping every row', () => {
     const { txns } = applyMapping({ name: 'qb.csv', rows }, { ...qb, skipPrefixes: ['', 'Total for', 'TOTAL'] });
     expect(txns).toHaveLength(2);
+  });
+  it('joins a split first and last name, and a split address', () => {
+    const m: FileMapping = { role: 'transactions', source: 'Givebutter', shortSource: 'Givebutter', headerRow: 0, layout: 'table', columns: { date: 0, firstName: 1, lastName: 2, amount: 3, address: 4, city: 5, state: 6, zip: 7 }, dateOrder: 'MDY', defaultYear: 2026, skipPrefixes: [], notes: [] };
+    const { txns } = applyMapping({ name: 'gb.csv', rows: [['Date', 'First', 'Last', 'Amount', 'Address', 'City', 'State', 'Zip'], ['2026-05-01', 'Priya', 'Raman', '50', '12 Oak St', 'Alder Falls', 'OR', '97401']] }, m);
+    expect(txns[0]).toMatchObject({ name: 'Priya Raman', address: '12 Oak St, Alder Falls, OR 97401', amountCents: 5000 });
   });
 });

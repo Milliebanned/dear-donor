@@ -2,7 +2,11 @@
 
 export type TxnField =
   | 'date' | 'name' | 'amount' | 'email' | 'address' | 'type' | 'status'
-  | 'item' | 'memo' | 'note' | 'ref' | 'fee' | 'net' | 'deposited';
+  | 'item' | 'memo' | 'note' | 'ref' | 'fee' | 'net' | 'deposited'
+  /** Some platforms (Givebutter, Stripe customer exports) split the name. */
+  | 'firstName' | 'lastName' | 'company'
+  /** Address split across columns; joined by code. */
+  | 'city' | 'state' | 'zip';
 export type ContactField = 'contactKey' | 'fullName' | 'email' | 'address' | 'phone';
 
 /** How to read one file. Written by the AI from the first rows, applied by code. */

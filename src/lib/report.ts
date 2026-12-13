@@ -5,9 +5,9 @@ import { buildUnits, decisionsFrom, needsReview } from '../../shared/match.ts';
 import { buildLedger, dollars } from '../../shared/ledger.ts';
 import { letterFacts, legalPart } from '../../shared/letter.ts';
 import { SAMPLE_ORG } from '../../shared/sample.ts';
-import type { AiCall, RawFile } from '../../shared/types.ts';
+import type { AiCall, OrgSettings, RawFile } from '../../shared/types.ts';
 
-export async function report(apiIn: Omit<Api, 'onCalls'>, files: RawFile[]) {
+export async function report(apiIn: Omit<Api, 'onCalls'>, files: RawFile[], charity: OrgSettings = SAMPLE_ORG) {
   const out: string[] = [];
   const log = (s: string) => out.push(s);
   const calls: AiCall[] = [];
@@ -36,14 +36,14 @@ export async function report(apiIn: Omit<Api, 'onCalls'>, files: RawFile[]) {
   const { donors, org } = buildLedger({ year: 2026, units, records: matched.records, txns, cats: sorted.cats, details: sorted.details, benefitOverrides: new Map() });
   log(`COUNT raised ${dollars(org.raisedCents)} donors ${org.donors} new ${org.newDonors} returning ${org.returningDonors} lapsed ${org.lapsed.length} (${org.lapsed.map((d) => d.names[0]).join(', ')}) required ${org.requiredLetters} disclosures ${org.disclosures} notGifts ${JSON.stringify(org.notGifts)}`);
   const toWrite = donors.filter((d) => d.gifts.length && !d.anonymous);
-  (globalThis as { __facts?: unknown }).__facts = toWrite.map((d) => ({ id: d.unitId, facts: letterFacts(d, SAMPLE_ORG) }));
+  (globalThis as { __facts?: unknown }).__facts = toWrite.map((d) => ({ id: d.unitId, facts: letterFacts(d, charity) }));
   (globalThis as { __partial?: string }).__partial = out.join('\n');
-  const letters = await writeLetters(api, SAMPLE_ORG, toWrite.map((d) => ({ id: d.unitId, facts: letterFacts(d, SAMPLE_ORG) })));
+  const letters = await writeLetters(api, charity, toWrite.map((d) => ({ id: d.unitId, facts: letterFacts(d, charity) })));
   const t4 = Date.now();
   const byId = new Map(letters.map((l) => [l.id, l]));
   for (const d of toWrite.filter((d) => d.names.length > 1 || d.credits.length || d.required || d.reasons.length).slice(0, 18)) {
     const l = byId.get(d.unitId);
-    const legal = legalPart(d, SAMPLE_ORG);
+    const legal = legalPart(d, charity);
     log(`\nLETTER ${l?.addressee} [${d.names.join(' / ')}] ${d.required ? 'REQUIRED: ' + d.reasons.join('; ') : 'statement'} check=${l?.check.flagged.toFixed(2)}${l?.check.rewritten ? ' rewritten' : ''}${l?.check.fallback ? ' FALLBACK' : ''}\n  ${l?.salutation}\n  ${l?.paragraph}\n  total ${legal.total} deductible ${legal.totalDeductible}; statements: ${legal.statements.slice(0, -1).join(' // ')} credits: ${legal.credits.join(' ')} missing: ${legal.missing.join(' ')}`);
   }
   const flagged = letters.filter((l) => l.check.rewritten).length;

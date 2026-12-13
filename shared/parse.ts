@@ -51,7 +51,7 @@ export function parseCents(input: string): number | null {
     neg = true;
     s = s.slice(1, -1);
   }
-  s = s.replace(/[$£€\s,]/g, '').replace(/USD$/i, '');
+  s = s.replace(/[$£€\s,]/g, '').replace(/USD$/i, '').replace(/^\+/, ''); // Venmo writes "+ $50.00"
   if (s.startsWith('-')) {
     neg = !neg;
     s = s.slice(1);
@@ -96,7 +96,8 @@ export function applyMapping(file: RawFile, map: FileMapping): { txns: Txn[]; co
     }
     const date = parseDate(cell(row, c.date), map.dateOrder, map.defaultYear);
     const amountText = cell(row, c.amount);
-    const name = map.layout === 'grouped' ? group : cell(row, c.name);
+    const split = [cell(row, c.firstName), cell(row, c.lastName)].filter(Boolean).join(' ');
+    const name = map.layout === 'grouped' ? group : cell(row, c.name) || split || cell(row, c.company);
     const anyText = [cell(row, c.memo), cell(row, c.note), cell(row, c.item)].some(Boolean);
     if (!date && !amountText) {
       skipped++;
@@ -114,7 +115,7 @@ export function applyMapping(file: RawFile, map: FileMapping): { txns: Txn[]; co
       date,
       name,
       email: cell(row, c.email),
-      address: cell(row, c.address),
+      address: [cell(row, c.address), cell(row, c.city), [cell(row, c.state), cell(row, c.zip)].filter(Boolean).join(' ')].filter(Boolean).join(', '),
       amountCents: parseCents(amountText),
       type: cell(row, c.type),
       status: cell(row, c.status),

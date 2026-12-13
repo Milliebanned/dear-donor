@@ -13,7 +13,7 @@ interface Body {
   year: number;
 }
 
-const FIELDS = ['date', 'name', 'amount', 'email', 'address', 'type', 'status', 'item', 'memo', 'note', 'ref', 'fee', 'net', 'deposited', 'contactKey', 'fullName', 'phone'] as const;
+const FIELDS = ['date', 'name', 'amount', 'email', 'address', 'type', 'status', 'item', 'memo', 'note', 'ref', 'fee', 'net', 'deposited', 'contactKey', 'fullName', 'phone', 'firstName', 'lastName', 'company', 'city', 'state', 'zip'] as const;
 
 const schema = {
   type: 'object',
@@ -47,7 +47,7 @@ Rules:
 - role: "transactions" if rows are money received or paid; "contacts" if it is a list of people with emails or addresses; "other" otherwise.
 - headerRow: the 0-based index of the row holding column titles.
 - layout: "grouped" when a donor's name sits alone on its own row above their lines (QuickBooks "by Customer" reports). Then do not map a name column.
-- columns: map each field you can find to its 0-based column index. Fields: date, name (the person or organization who paid), amount (what the donor paid; use Gross, never Net or Fee), email, address, type (transaction type), status, item (product/service/item title), memo (memo/description), note (notes, "what for"), ref (check number or transaction id), fee, net, deposited. For contacts: contactKey (the name used in the transaction reports, e.g. QuickBooks "Customer"), fullName, email, address, phone.
+- columns: map each field you can find to its 0-based column index. Fields: date, name (the person or organization who paid), amount (what the donor paid; use Gross, never Net or Fee), email, address, type (transaction type), status, item (product/service/item title), memo (memo/description), note (notes, "what for"), ref (check number or transaction id), fee, net, deposited. If the payer's name is split, map firstName and lastName instead of name (and company for an organization name column). If the address is split, map address (street), city, state and zip. For contacts: contactKey (the name used in the transaction reports, e.g. QuickBooks "Customer"), fullName, email, address, phone.
 - dateOrder: how numeric dates are written. defaultYear: the year to assume when a date has no year (from the title, else the year given).
 - skipPrefixes: first-cell prefixes of subtotal, total or footer rows (e.g. "Total for", "TOTAL").
 - notes: two to four short sentences, in plain English for a non-technical treasurer, about what you noticed and decided (e.g. "Uses Gross, not Net: donors deduct what they gave, not what PayPal kept."). No jargon.`;
